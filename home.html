@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0C11" />
+  <meta name="color-scheme" content="dark" />
+  <title>Obsidian Intelligence | Calgary Home Wi-Fi Lockdown &amp; Telecom Bill Savings</title>
+  <meta name="description" content="Flat-rate home Wi-Fi lockdown ($149) and AI-backed telecom bill negotiation playbook for Calgary households. No monthly subscriptions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0D0C11;
+      --surface: #13111A;
+      --surface-elevated: #1A1724;
+      --surface-panel: #100E16;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(200, 174, 118, 0.36);
+      --gold: #C8AE76;
+      --text: #F2F1F5;
+      --muted: #A4A0B0;
+      --accent: #A78BFA;
+      --accent-hover: #BCA5FF;
+      --accent-ink: #0D0C11;
+      --ice: #78C6FF;
+      --ok: #68D3A1;
+      --warn: #F0B663;
+      --risk: #F28B82;
+
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+      /* Strict 3-size body scale below hero */
+      --text-heading: clamp(1.75rem, 3.1vw, 2.45rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1180px;
+      --gutter: clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: rgba(167, 139, 250, 0.25);
+      overflow-x: clip;
+    }
+
+    @media (pointer: fine) {
+      html {
+        overscroll-behavior: none;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 100;
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transform: translateY(-160%);
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .skip-link:focus-visible {
+      transform: translateY(0);
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(100% - (var(--gutter) * 2), var(--container));
+      margin-inline: auto;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 40;
+      padding-top: env(safe-area-inset-top, 0px);
+      border-bottom: 1px solid transparent;
+      background-color: rgba(13, 12, 17, 0);
+      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), backdrop-filter 220ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(13, 12, 17, 0.90);
+      border-bottom-color: var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      height: 74px;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .wordmark svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .wordmark:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.65rem;
+    }
+
+    .nav-link {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--text);
+    }
+
+    .nav-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.56rem 1.05rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background-color: rgba(200, 174, 118, 0.08);
+      color: var(--gold);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .nav-cta:hover {
+      background-color: rgba(200, 174, 118, 0.16);
+      border-color: var(--gold);
+    }
+
+    .nav-cta:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-out);
+    }
+
+    .nav-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.55rem;
+      border: 0;
+      border-radius: 6px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 3px;
+    }
+
+    .btn-primary[disabled] {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.88rem 1.4rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      background-color: rgba(200, 174, 118, 0.12);
+      color: var(--gold);
+    }
+
+    .btn-secondary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding-top: calc(74px + clamp(3.5rem, 8vh, 6rem));
+      padding-bottom: clamp(4rem, 9vh, 6.5rem);
+      background:
+        radial-gradient(62% 48% at 50% 0%, rgba(167, 139, 250, 0.14), rgba(13, 12, 17, 0) 70%),
+        radial-gradient(45% 40% at 85% 35%, rgba(200, 174, 118, 0.08), rgba(13, 12, 17, 0) 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-copy {
+      max-width: 920px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.85rem, 6.4vw, 5.25rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      margin: 1.5rem auto 0;
+      max-width: 56ch;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    .hero-paths {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 2.25rem;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(4.25rem, 8vw, 6.5rem);
+      border-top: 1px solid var(--border);
+    }
+
+    .section-alt {
+      background-color: var(--surface);
+    }
+
+    .section-head {
+      max-width: 68ch;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .section-lead {
+      margin: 0.9rem 0 0;
+      font-size: var(--text-body);
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    /* Segmented Toggle */
+    .seg-control {
+      display: inline-flex;
+      flex-wrap: wrap;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-panel);
+      gap: 4px;
+    }
+
+    .seg-btn {
+      padding: 0.62rem 1.15rem;
+      border: 0;
+      border-radius: 6px;
+      background-color: transparent;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn[aria-selected="true"] {
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .seg-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Network Toggle Stage */
+    .network-stage {
+      margin-top: 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--surface-panel);
+      overflow: hidden;
+    }
+
+    .network-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+
+    .network-panel[hidden] {
+      display: none;
+    }
+
+    .network-diagram {
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      border-right: 1px solid var(--border);
+    }
+
+    .network-notes {
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .network-notes h3 {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .network-notes p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    .plain-list {
+      list-style: none;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .plain-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: var(--text-body);
+      color: var(--text);
+    }
+
+    .plain-list i {
+      margin-top: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .icon-risk { color: var(--risk); }
+    .icon-ok { color: var(--ok); }
+    .icon-gold { color: var(--gold); }
+    .icon-ice { color: var(--ice); }
+
+    .zone-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .zone-box {
+      padding: 1.15rem 1.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .zone-box.is-risk {
+      border-color: rgba(242, 139, 130, 0.35);
+    }
+
+    .zone-box.is-ok {
+      border-color: rgba(104, 211, 161, 0.35);
+    }
+
+    .zone-box.is-shield {
+      border-color: rgba(120, 198, 255, 0.35);
+    }
+
+    .zone-title {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin: 0 0 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .zone-devices {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .zone-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .blocked-log {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 0.35rem;
+      font-size: var(--text-sm);
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    .blocked-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .blocked-domain {
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .blocked-action {
+      color: var(--ok);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* 60-Min Run of Show */
+    .run-list {
+      list-style: none;
+      margin: 2.5rem 0 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .run-list li {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) minmax(0, 0.85fr);
+      gap: 1.25rem;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .run-time {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .run-step {
+      font-size: var(--text-body);
+      color: var(--text);
+    }
+
+    .run-proof {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    /* Router Checker & Table */
+    .router-check-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 2rem;
+      padding: 1.75rem 0;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .field label {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--surface-panel);
+      color: var(--text);
+      font-size: var(--text-body);
+      transition: border-color 180ms var(--ease-out);
+    }
+
+    .field select {
+      background-color: var(--surface-panel);
+      color: var(--text);
+    }
+
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .field input:focus-visible,
+    .field select:focus-visible,
+    .field textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    .field [aria-invalid="true"] {
+      border-color: var(--risk);
+    }
+
+    .router-verdict h3 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 600;
+    }
+
+    .router-verdict p {
+      margin: 0 0 1rem;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    .matrix-wrap {
+      margin-top: 2rem;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--text-body);
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 1.1rem 1rem;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table th {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--muted);
+      background-color: var(--surface-panel);
+    }
+
+    .data-table th:first-child,
+    .data-table td:first-child {
+      padding-left: 0;
+    }
+
+    .data-table th:last-child,
+    .data-table td:last-child {
+      padding-right: 0;
+    }
+
+    .status-ideal { color: var(--ok); font-weight: 600; }
+    .status-qual { color: var(--ice); font-weight: 600; }
+    .status-upgrade { color: var(--warn); font-weight: 600; }
+
+    /* Bill Savings Calculator & Script Preview */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+
+    .calc-controls {
+      display: grid;
+      gap: 1.35rem;
+    }
+
+    .range-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .range-val {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--accent) var(--pct, 30%), rgba(255, 255, 255, 0.14) var(--pct, 30%));
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--text);
+      border: 2px solid var(--accent);
+    }
+
+    input[type="range"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .calc-output {
+      padding-left: clamp(1.5rem, 3vw, 2.5rem);
+      border-left: 1px solid var(--border);
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .savings-figure {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .savings-sub {
+      margin: 0.35rem 0 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .script-preview {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .script-preview h3 {
+      margin: 0 0 0.6rem;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 600;
+    }
+
+    .script-quote {
+      margin: 0;
+      padding-left: 1rem;
+      border-left: 2px solid var(--gold);
+      font-size: var(--text-body);
+      color: var(--text);
+    }
+
+    .script-locked {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      border: 1px dashed var(--border-strong);
+      background-color: var(--surface-panel);
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .tier-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .tier-item strong {
+      display: block;
+      font-family: var(--font-display);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier-item span {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    /* B2C to B2B Bridge */
+    .bridge-band {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.75rem;
+      padding: clamp(2rem, 4vw, 3rem) 0;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .bridge-copy {
+      max-width: 62ch;
+    }
+
+    .bridge-copy h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .bridge-copy p {
+      margin: 0.75rem 0 0;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .faq-item summary i {
+      color: var(--gold);
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .faq-item[open] summary i {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      margin: 0 0 1.25rem;
+      max-width: 66ch;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    /* Contact Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .form-status {
+      margin: 0;
+      min-height: 1.4rem;
+      font-size: var(--text-sm);
+      color: var(--warn);
+    }
+
+    .form-confirmation {
+      display: none;
+      padding: 1.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background-color: var(--surface-panel);
+    }
+
+    .form-confirmation.is-visible {
+      display: block;
+    }
+
+    .form-confirmation h3 {
+      margin: 0 0 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      color: var(--ok);
+    }
+
+    .form-confirmation p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .booking-slot {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .booking-slot[hidden] {
+      display: none;
+    }
+
+    .booking-slot p {
+      margin: 0 0 0.8rem;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 2.25rem;
+      background-color: var(--bg);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .network-panel,
+      .router-check-bar,
+      .calc-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .network-diagram {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .calc-output {
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 1.75rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        inset-inline: 0;
+        top: 74px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.75rem var(--gutter) 1.5rem;
+        background-color: rgba(13, 12, 17, 0.98);
+        border-bottom: 1px solid var(--border);
+        overscroll-behavior: contain;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-link {
+        padding-block: 0.85rem;
+        border-top: 1px solid var(--border);
+        font-size: var(--text-body);
+      }
+
+      .nav-link:first-child {
+        border-top: 0;
+      }
+
+      .nav-cta {
+        margin-top: 0.85rem;
+        padding-block: 0.8rem;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .zone-split,
+      .tier-strip,
+      .form-row-2,
+      .run-list li {
+        grid-template-columns: 1fr;
+      }
+
+      .run-list li {
+        gap: 0.35rem;
+      }
+
+      .data-table thead {
+        display: none;
+      }
+
+      .data-table,
+      .data-table tbody,
+      .data-table tr,
+      .data-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .data-table tr {
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .data-table td {
+        padding: 0.25rem 0;
+        border-bottom: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html" translate="no" aria-label="Obsidian Intelligence home">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#C8AE76" stroke-width="1.4" fill="#171426" />
+          <path d="M12 2L12 12M21 7L12 12M3 7L12 12M12 22L12 12M21 17L12 12M3 17L12 12" stroke="#78C6FF" stroke-width="1.1" stroke-opacity="0.92" />
+        </svg>
+        <span>Obsidian Intelligence</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a class="nav-link" href="#lockdown">Wi-Fi lockdown</a>
+        <a class="nav-link" href="#router-check">Router check</a>
+        <a class="nav-link" href="#savings">Bill playbook</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="index.html">Business &amp; trades</a>
+        <a class="nav-cta" href="#contact">Book flat-rate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-copy">
+          <h1 class="hero-title">Lock down home Wi-Fi and cut telecom bills.</h1>
+          <p class="hero-sub">Flat-rate home security and AI-backed bill savings for Calgary households. No monthly subscriptions, built by a local security specialist.</p>
+          <div class="hero-paths">
+            <a class="btn-primary" href="#lockdown">
+              <span>Lock down my Wi-Fi ($149)</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="btn-secondary" href="#savings">
+              <span>Preview bill savings playbook</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="lockdown">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Calgary Home Wi-Fi and Scam Lockdown ($149 flat).</h2>
+          <p class="section-lead">In one 60-minute session (in-person in Calgary or guided remotely), we harden your router, isolate smart gadgets from banking devices, and activate encrypted DNS scam blocking with zero recurring fees.</p>
+        </div>
+
+        <div class="seg-control" role="tablist" aria-label="Home network state comparison">
+          <button class="seg-btn" id="tabBefore" type="button" role="tab" aria-selected="true" aria-controls="panelBefore">Unprotected home (Before)</button>
+          <button class="seg-btn" id="tabAfter" type="button" role="tab" aria-selected="false" aria-controls="panelAfter">Obsidian lockdown (After)</button>
+        </div>
+
+        <div class="network-stage">
+          <div class="network-panel" id="panelBefore" role="tabpanel" aria-labelledby="tabBefore">
+            <div class="network-diagram">
+              <div class="zone-grid">
+                <div class="zone-box is-risk">
+                  <div class="zone-title">
+                    <span>Inbound phishing link or fake breach text</span>
+                    <span class="icon-risk">Unfiltered</span>
+                  </div>
+                  <p class="zone-devices">No DNS-level blocking. Fake government refund and carrier login links load directly on phones, laptops, and tablets.</p>
+                </div>
+
+                <div class="zone-box is-risk">
+                  <div class="zone-title">
+                    <span>Single flat Home Wi-Fi (Default settings)</span>
+                    <span class="icon-risk">Lateral exposure</span>
+                  </div>
+                  <p class="zone-devices">Work laptop, banking phone, smart TV, indoor camera, smart plugs, and guest phones all share the same flat network with default router credentials and outdated firmware.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="network-notes">
+              <div>
+                <h3>The three gaps in most Calgary homes</h3>
+                <ul class="plain-list">
+                  <li>
+                    <i class="fa-solid fa-triangle-exclamation icon-risk" aria-hidden="true"></i>
+                    <span>Default router admin passwords, WPS, and outdated firmware left enabled.</span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-triangle-exclamation icon-risk" aria-hidden="true"></i>
+                    <span>Smart TVs, cameras, and plugs sitting on the exact same Wi-Fi as work and banking laptops.</span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-triangle-exclamation icon-risk" aria-hidden="true"></i>
+                    <span>Zero automatic blocking when someone taps a spoofed breach or delivery link.</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <button type="button" class="btn-secondary" id="switchToAfterBtn">See the locked-down layout</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="network-panel" id="panelAfter" role="tabpanel" aria-labelledby="tabAfter" hidden>
+            <div class="network-diagram">
+              <div class="zone-grid">
+                <div class="zone-box is-shield">
+                  <div class="zone-title">
+                    <span>Encrypted DNS Scam Shield</span>
+                    <span class="icon-ok">Active filtering</span>
+                  </div>
+                  <p class="zone-devices">Drops known phishing, malware, and tracker domains before pages load across every connected device.</p>
+                  <div class="blocked-log" aria-label="Sample blocked domains">
+                    <div class="blocked-row">
+                      <span class="blocked-domain">fake-gov-refund.top</span>
+                      <span class="blocked-action">Blocked</span>
+                    </div>
+                    <div class="blocked-row">
+                      <span class="blocked-domain">rogers-verify-login.xyz</span>
+                      <span class="blocked-action">Blocked</span>
+                    </div>
+                    <div class="blocked-row">
+                      <span class="blocked-domain">smart-tv-telemetry.net</span>
+                      <span class="blocked-action">Blocked</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="zone-split">
+                  <div class="zone-box is-ok">
+                    <div class="zone-title">
+                      <span>Zone 1: Trusted network</span>
+                      <span class="icon-ok">WPA2/WPA3</span>
+                    </div>
+                    <p class="zone-devices">Work laptop, personal phones, and banking devices behind a strong passphrase.</p>
+                  </div>
+                  <div class="zone-box is-ok">
+                    <div class="zone-title">
+                      <span>Zone 2: Isolated IoT &amp; guest</span>
+                      <span class="icon-ice">Zero lateral access</span>
+                    </div>
+                    <p class="zone-devices">Smart TVs, indoor cameras, smart plugs, and guests cannot see Zone 1 devices.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="network-notes">
+              <div>
+                <h3>Included in one 60-minute flat-rate visit</h3>
+                <ul class="plain-list">
+                  <li>
+                    <i class="fa-solid fa-circle-check icon-ok" aria-hidden="true"></i>
+                    <span>Router hardening, firmware update, and WPA2/WPA3 verification.</span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle-check icon-ok" aria-hidden="true"></i>
+                    <span>Isolated guest or IoT network plus encrypted DNS scam filtering.</span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle-check icon-ok" aria-hidden="true"></i>
+                    <span>10-minute breach and MFA checklist plus a 1-page summary sheet.</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <button type="button" class="btn-primary" id="chooseLockdownBtn">
+                  <span>Book $149 lockdown (LOCKDOWN)</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ol class="run-list" aria-label="60-minute session run of show">
+          <li>
+            <span class="run-time">00:00 to 00:10</span>
+            <span class="run-step">Baseline check of router label, ISP gateway mode, and firmware version.</span>
+            <span class="run-proof">Before-state check of exposed settings</span>
+          </li>
+          <li>
+            <span class="run-time">00:10 to 00:25</span>
+            <span class="run-step">Replace default admin password, disable WPS and UPnP, update firmware, enforce WPA2/WPA3.</span>
+            <span class="run-proof">Admin and wireless security confirmed</span>
+          </li>
+          <li>
+            <span class="run-time">00:25 to 00:40</span>
+            <span class="run-step">Create isolated Guest or IoT SSID and move 1 to 2 priority smart devices as demonstration.</span>
+            <span class="run-proof">Live isolation verified on your phone</span>
+          </li>
+          <li>
+            <span class="run-time">00:40 to 00:50</span>
+            <span class="run-step">Deploy router-level or device-level encrypted DNS filtering for phishing and malware domains.</span>
+            <span class="run-proof">Live test on a harmless block page</span>
+          </li>
+          <li>
+            <span class="run-time">00:50 to 01:00</span>
+            <span class="run-step">10-minute MFA and phishing walkthrough plus handover of your 1-page Post-Session Summary.</span>
+            <span class="run-proof">Zero credentials stored by us</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="router-check">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Check if your Calgary router qualifies before booking.</h2>
+          <p class="section-lead">Select your current internet provider or router hardware to see how we isolate smart devices and deploy encrypted DNS.</p>
+        </div>
+
+        <div class="router-check-bar">
+          <div class="field">
+            <label for="routerSelect">Select your provider or router</label>
+            <select id="routerSelect" name="routerSelect">
+              <option value="customer">Customer-owned (TP-Link Deco/Archer, Asus, Eero, Ubiquiti)</option>
+              <option value="rogers">Rogers / Shaw Ignite Gateway</option>
+              <option value="telus">Telus Wi-Fi Hub / Boost Wi-Fi 6</option>
+              <option value="legacy">Older ISP rental gateway (pre-2019)</option>
+            </select>
+          </div>
+
+          <div class="router-verdict" id="routerVerdict" aria-live="polite">
+            <h3 id="routerVerdictTitle">Ideal fit (Tier A): Full network-level lockdown in under 45 minutes.</h3>
+            <p id="routerVerdictDesc">Supports native Guest or IoT isolation and direct encrypted DNS (DoH/DoT) or custom WAN DNS fields.</p>
+            <button type="button" class="btn-secondary" id="applyRouterBtn">Carry this router to booking form</button>
+          </div>
+        </div>
+
+        <div class="matrix-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Provider or hardware</th>
+                <th scope="col">IoT / guest isolation</th>
+                <th scope="col">Encrypted DNS support</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Customer-owned (TP-Link, Asus, Eero, Ubiquiti)</td>
+                <td>Full Guest or IoT isolation (VLANs on Ubiquiti and Asus)</td>
+                <td>Native DoH/DoT or custom DNS directly on WAN</td>
+                <td class="status-ideal">Ideal fit (Tier A)</td>
+              </tr>
+              <tr>
+                <td>Rogers / Shaw Ignite Gateway</td>
+                <td>Separate guest and home SSIDs via Ignite app</td>
+                <td>Limited on gateway; paired with device-level encrypted DNS profiles</td>
+                <td class="status-qual">Qualifies (Tier B)</td>
+              </tr>
+              <tr>
+                <td>Telus Wi-Fi Hub / Boost Wi-Fi 6</td>
+                <td>Guest Wi-Fi available; limited granular VLAN control</td>
+                <td>Router hardening + Guest Wi-Fi + per-device encrypted DNS or bridge mode</td>
+                <td class="status-qual">Qualifies (Tier B)</td>
+              </tr>
+              <tr>
+                <td>Older ISP rental (pre-2019)</td>
+                <td>Often missing or unstable</td>
+                <td>None; recommend $100 to $180 direct router upgrade before session</td>
+                <td class="status-upgrade">Upgrade first</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="savings">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">AI Telecom and Bill Negotiation Playbook.</h2>
+          <p class="section-lead">Estimate your potential annual savings on Calgary Rogers, Telus, or Bell bills and preview the retention call script. Strictly a written script and prompt playbook with zero call recording.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-controls">
+            <div class="field">
+              <label for="carrierSelect">Your carrier</label>
+              <select id="carrierSelect" name="carrierSelect">
+                <option value="Rogers / Shaw">Rogers / Shaw</option>
+                <option value="Telus">Telus</option>
+                <option value="Bell">Bell</option>
+                <option value="Other Calgary carrier">Other Calgary carrier</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="serviceSelect">Service type</label>
+              <select id="serviceSelect" name="serviceSelect">
+                <option value="Home Internet">Home Internet</option>
+                <option value="Mobile Plan">Mobile Plan</option>
+                <option value="Internet + Mobile Bundle">Internet + Mobile Bundle</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="range-head">
+                <label for="billRange">Current monthly bill (CAD)</label>
+                <span class="range-val" id="billVal">$140 / month</span>
+              </div>
+              <input id="billRange" type="range" min="45" max="320" step="5" value="140" />
+            </div>
+
+            <div>
+              <button type="button" class="btn-primary" id="applySavingsBtn">
+                <span id="applySavingsLabel">Request playbook (SAVINGS)</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="calc-output">
+            <div>
+              <div class="savings-figure" id="savingsRange">$252 to $588 / year</div>
+              <p class="savings-sub" id="savingsTarget">Estimated 15% to 35% benchmark range on out-of-contract plans (target rate around $105/month). Actual savings depend on carrier account status.</p>
+            </div>
+
+            <div class="script-preview">
+              <h3>Opening 30-second retention escalation script</h3>
+              <p class="script-quote" id="scriptPreviewText">“Hi, I have been a Rogers / Shaw customer reviewing my household budget this week. I am calling to check my cancellation billing date, as I have seen competing Calgary Home Internet promos around $105/month. Could you transfer me to Loyalty or Retentions so I can review options before switching?”</p>
+              <div class="script-locked">
+                Full kit unlocks the complete 3-step objection-handling tree (new-customer promo pushback, $5 credit counters, and contract buyout math) plus 5 copy-paste AI prompts for your own laptop during the call.
+              </div>
+            </div>
+
+            <div class="tier-strip">
+              <div class="tier-item">
+                <strong>DIY Digital Kit ($39 one-time)</strong>
+                <span>Calgary Rogers, Telus, and Bell retention scripts, objection tree, and 5 copy-paste AI prompts.</span>
+              </div>
+              <div class="tier-item">
+                <strong>Guided Co-Pilot ($79 flat)</strong>
+                <span>30-minute bill review, local promo lookup, and personalized call sheet with walk-away targets.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="business">
+      <div class="container">
+        <div class="bridge-band">
+          <div class="bridge-copy">
+            <h2>Own a Calgary trade shop, crew, or small business?</h2>
+            <p>Many Calgary homeowners start with a home Wi-Fi lockdown and realize their shop network, Microsoft 365 accounts, or after-hours calls are exposed too. Explore our B2B AI receptionist and Managed IT stack.</p>
+          </div>
+          <a class="btn-primary" href="index.html">
+            <span>View business &amp; trades stack</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Common questions before you book.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Will the lockdown break my Smart TV, cameras, or work laptop?</span>
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </summary>
+            <p class="faq-body">No. Your work and banking devices stay on your primary trusted network, and we test your key smart devices on the isolated network before wrapping up the 60-minute session.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Do I have to pay a monthly fee after the session?</span>
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </summary>
+            <p class="faq-body">No. The $149 Home Wi-Fi and Scam Lockdown is a one-time flat rate using your router's built-in controls and free or low-overhead encrypted DNS protection.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>What if my Rogers or Telus router does not support full locking?</span>
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </summary>
+            <p class="faq-body">We confirm your provider and router model before booking. If an older pre-2019 rental gateway is too restricted, we tell you up front before you spend a dollar.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Is the Bill Negotiation Playbook guaranteed to lower my bill?</span>
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </summary>
+            <p class="faq-body">Every carrier account and contract term is different, so savings cannot be guaranteed. The retention framework targets 15% to 35% reductions on out-of-contract Calgary plans.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <h2 class="section-title">Book your lockdown or request the playbook.</h2>
+            <p class="section-lead">Share your internet provider or current carrier below. We confirm router qualification or send next steps within one business day.</p>
+
+            <ul class="plain-list">
+              <li>
+                <i class="fa-solid fa-circle-check icon-ok" aria-hidden="true"></i>
+                <span>60-minute flat-rate session cap with zero surprise subscriptions</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check icon-ok" aria-hidden="true"></i>
+                <span>We never leave with your permanent Wi-Fi or router admin passwords</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check icon-ok" aria-hidden="true"></i>
+                <span>Performed only with the homeowner or account holder present</span>
+              </li>
+            </ul>
+
+            <div class="booking-slot" id="bookingSlot" hidden>
+              <p>Prefer to pick a time immediately?</p>
+              <a class="btn-secondary" id="bookingLink" href="#" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                <span>Book a session slot</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <form class="contact-form" id="b2cForm" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="b2cName">Your name</label>
+                  <input id="b2cName" name="name" type="text" autocomplete="name" required placeholder="Alex Chen…" />
+                </div>
+                <div class="field">
+                  <label for="b2cReach">Phone or email</label>
+                  <input id="b2cReach" name="reach" type="text" spellcheck="false" autocomplete="email" required placeholder="(403) 555-0148 or email…" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="b2cOffer">What do you need?</label>
+                  <select id="b2cOffer" name="offer">
+                    <option value="LOCKDOWN">LOCKDOWN: Home Wi-Fi &amp; Scam Lockdown ($149 flat)</option>
+                    <option value="SAVINGS-DIY">SAVINGS: DIY Telecom Playbook ($39 one-time)</option>
+                    <option value="SAVINGS-GUIDED">SAVINGS: Guided Bill Co-Pilot ($79 flat)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="b2cArea">Calgary quadrant or town</label>
+                  <input id="b2cArea" name="area" type="text" autocomplete="address-level2" placeholder="SE Calgary, Okotoks, Airdrie…" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="b2cNotes">Provider, router model, or current monthly bill</label>
+                <textarea id="b2cNotes" name="notes" required placeholder="Rogers Ignite gateway, 1 Smart TV and 2 cameras, or paying $140/month for home internet…"></textarea>
+              </div>
+
+              <div>
+                <button type="submit" class="btn-primary" id="b2cSubmitBtn">
+                  <span id="b2cSubmitLabel">Send request</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="form-status" id="b2cStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="form-confirmation" id="b2cConfirmation" aria-live="polite">
+              <h3>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span>Request captured.</span>
+              </h3>
+              <p id="b2cConfirmText"></p>
+              <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                <a class="btn-secondary" id="confirmBookingLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                  <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                  <span>Pick a time slot</span>
+                </a>
+                <button type="button" class="nav-cta" id="b2cResetBtn">
+                  <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                  <span>Send another request</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark" href="index.html" translate="no" style="font-size: 1.05rem;">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width: 18px; height: 18px;">
+          <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#C8AE76" stroke-width="1.4" fill="#171426" />
+          <path d="M12 2L12 12M21 7L12 12M3 7L12 12M12 22L12 12M21 17L12 12M3 17L12 12" stroke="#78C6FF" stroke-width="1.1" stroke-opacity="0.9" />
+        </svg>
+        <span>Obsidian Intelligence</span>
+      </a>
+
+      <div class="footer-links">
+        <a class="nav-link" href="#lockdown">Wi-Fi lockdown</a>
+        <a class="nav-link" href="#router-check">Router check</a>
+        <a class="nav-link" href="#savings">Bill playbook</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="index.html">Business &amp; trades</a>
+      </div>
+
+      <p class="footer-copy">Calgary, Alberta. © 2026 <span translate="no">Obsidian Intelligence</span>.</p>
+    </div>
+  </footer>
+
+  <script>
+    const OBSIDIAN_CONFIG = {
+      FORM_ENDPOINT_URL: '', // Drop in a Formspree, Make, or n8n webhook URL to enable live JSON POST
+      BOOKING_CALENDAR_URL: '' // Optional Cal.com or Calendly URL for direct slot booking
+    };
+
+    (() => {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const header = document.getElementById('siteHeader');
+      const navToggle = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('is-scrolled', (window.scrollY || 0) > 24);
+      }, { passive: true });
+      header.classList.toggle('is-scrolled', (window.scrollY || 0) > 24);
+
+      navToggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('is-open');
+        navToggle.setAttribute('aria-expanded', String(open));
+      });
+
+      navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Before / After Network Tabs
+      const tabBefore = document.getElementById('tabBefore');
+      const tabAfter = document.getElementById('tabAfter');
+      const panelBefore = document.getElementById('panelBefore');
+      const panelAfter = document.getElementById('panelAfter');
+
+      function setNetworkTab(mode) {
+        const isAfter = mode === 'after';
+        tabBefore.setAttribute('aria-selected', String(!isAfter));
+        tabAfter.setAttribute('aria-selected', String(isAfter));
+        panelBefore.hidden = isAfter;
+        panelAfter.hidden = !isAfter;
+      }
+
+      tabBefore.addEventListener('click', () => setNetworkTab('before'));
+      tabAfter.addEventListener('click', () => setNetworkTab('after'));
+      document.getElementById('switchToAfterBtn').addEventListener('click', () => {
+        setNetworkTab('after');
+        tabAfter.focus();
+      });
+
+      document.getElementById('chooseLockdownBtn').addEventListener('click', () => {
+        document.getElementById('b2cOffer').value = 'LOCKDOWN';
+        const notes = document.getElementById('b2cNotes');
+        if (!notes.value.trim()) {
+          notes.value = 'LOCKDOWN: Looking to book the $149 flat-rate Calgary Home Wi-Fi & Scam Lockdown.';
+        }
+        document.getElementById('contact').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+        setTimeout(() => document.getElementById('b2cName').focus({ preventScroll: true }), 400);
+      });
+
+      // Router Qualification Checker
+      const routerData = {
+        customer: {
+          title: 'Ideal fit (Tier A): Full network-level lockdown in under 45 minutes.',
+          desc: 'Customer-owned routers (TP-Link Deco/Archer, Asus, Eero, Ubiquiti) support native Guest/IoT isolation and encrypted DNS directly on the router.'
+        },
+        rogers: {
+          title: 'Qualifies (Tier B): Guided Ignite setup plus device encrypted DNS.',
+          desc: 'We configure separate guest and primary SSIDs via the Ignite app, harden wireless settings, and deploy encrypted DNS profiles on your key devices.'
+        },
+        telus: {
+          title: 'Qualifies (Tier B): Guest Wi-Fi isolation plus endpoint DNS protection.',
+          desc: 'We harden your Telus Wi-Fi Hub or Boost 6, enable Guest Wi-Fi for smart devices, and add encrypted DNS on phones and laptops (or configure bridge mode).'
+        },
+        legacy: {
+          title: 'Upgrade recommended first: Pre-2019 ISP rental gateways are restricted.',
+          desc: 'Older ISP rentals often lack stable Guest isolation and modern encryption. We recommend picking up a $100 to $180 modern router first so your lockdown lasts.'
+        }
+      };
+
+      const routerSelect = document.getElementById('routerSelect');
+      const routerVerdictTitle = document.getElementById('routerVerdictTitle');
+      const routerVerdictDesc = document.getElementById('routerVerdictDesc');
+
+      function updateRouterVerdict() {
+        const info = routerData[routerSelect.value] || routerData.customer;
+        routerVerdictTitle.textContent = info.title;
+        routerVerdictDesc.textContent = info.desc;
+      }
+
+      routerSelect.addEventListener('change', updateRouterVerdict);
+      updateRouterVerdict();
+
+      document.getElementById('applyRouterBtn').addEventListener('click', () => {
+        const label = routerSelect.options[routerSelect.selectedIndex].text;
+        document.getElementById('b2cOffer').value = 'LOCKDOWN';
+        document.getElementById('b2cNotes').value = `LOCKDOWN router check: ${label}. Please confirm availability for a 60-minute session.`;
+        document.getElementById('contact').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+        setTimeout(() => document.getElementById('b2cName').focus({ preventScroll: true }), 400);
+      });
+
+      // Carrier Savings Calculator & Dynamic Script Preview
+      const carrierSelect = document.getElementById('carrierSelect');
+      const serviceSelect = document.getElementById('serviceSelect');
+      const billRange = document.getElementById('billRange');
+      const billVal = document.getElementById('billVal');
+      const savingsRange = document.getElementById('savingsRange');
+      const savingsTarget = document.getElementById('savingsTarget');
+      const scriptPreviewText = document.getElementById('scriptPreviewText');
+      const applySavingsLabel = document.getElementById('applySavingsLabel');
+
+      const fmtCAD = (n) => new Intl.NumberFormat('en-CA', {
+        style: 'currency',
+        currency: 'CAD',
+        maximumFractionDigits: 0
+      }).format(n);
+
+      function updateSavings() {
+        const bill = Number(billRange.value);
+        const carrier = carrierSelect.value;
+        const service = serviceSelect.value;
+        const pct = ((bill - Number(billRange.min)) / (Number(billRange.max) - Number(billRange.min))) * 100;
+        billRange.style.setProperty('--pct', `${pct}%`);
+
+        const lowAnnual = Math.round(bill * 0.15 * 12);
+        const highAnnual = Math.round(bill * 0.35 * 12);
+        const targetMonthly = Math.round(bill * 0.75);
+
+        billVal.textContent = `${fmtCAD(bill)} / month`;
+        savingsRange.textContent = `${fmtCAD(lowAnnual)} to ${fmtCAD(highAnnual)} / year`;
+        savingsTarget.textContent = `Estimated 15% to 35% benchmark range on out-of-contract plans (target rate around ${fmtCAD(targetMonthly)}/month). Actual savings depend on carrier account status.`;
+        scriptPreviewText.textContent = `“Hi, I have been a ${carrier} customer reviewing my household budget this week. I am calling to check my cancellation billing date, as I have seen competing Calgary ${service} promos around ${fmtCAD(targetMonthly)}/month. Could you transfer me to Loyalty or Retentions so I can review options before switching?”`;
+        applySavingsLabel.textContent = `Request playbook for ${carrier} (SAVINGS)`;
+
+        return { bill, carrier, service, lowAnnual, highAnnual, targetMonthly };
+      }
+
+      [carrierSelect, serviceSelect, billRange].forEach((el) => {
+        el.addEventListener('input', updateSavings);
+        el.addEventListener('change', updateSavings);
+      });
+      updateSavings();
+
+      document.getElementById('applySavingsBtn').addEventListener('click', () => {
+        const s = updateSavings();
+        document.getElementById('b2cOffer').value = 'SAVINGS-DIY';
+        document.getElementById('b2cNotes').value = `SAVINGS: Currently paying ${fmtCAD(s.bill)}/month with ${s.carrier} (${s.service}). Target rate around ${fmtCAD(s.targetMonthly)}/month.`;
+        document.getElementById('contact').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+        setTimeout(() => document.getElementById('b2cName').focus({ preventScroll: true }), 400);
+      });
+
+      // Optional Booking Calendar + Form Webhook Wiring
+      const bookingUrl = (OBSIDIAN_CONFIG.BOOKING_CALENDAR_URL || '').trim();
+      const bookingSlot = document.getElementById('bookingSlot');
+      const bookingLink = document.getElementById('bookingLink');
+      const confirmBookingLink = document.getElementById('confirmBookingLink');
+
+      if (bookingUrl) {
+        bookingLink.href = bookingUrl;
+        bookingSlot.hidden = false;
+        confirmBookingLink.href = bookingUrl;
+        confirmBookingLink.hidden = false;
+      }
+
+      const form = document.getElementById('b2cForm');
+      const statusEl = document.getElementById('b2cStatus');
+      const submitBtn = document.getElementById('b2cSubmitBtn');
+      const submitLabel = document.getElementById('b2cSubmitLabel');
+      const confirmation = document.getElementById('b2cConfirmation');
+      const confirmText = document.getElementById('b2cConfirmText');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const required = ['b2cName', 'b2cReach', 'b2cNotes'].map((id) => document.getElementById(id));
+        let firstInvalid = null;
+
+        required.forEach((el) => {
+          const empty = !el.value.trim();
+          el.setAttribute('aria-invalid', String(empty));
+          if (empty && !firstInvalid) firstInvalid = el;
+        });
+
+        if (firstInvalid) {
+          statusEl.textContent = 'Complete all required fields highlighted above before sending.';
+          firstInvalid.focus();
+          return;
+        }
+
+        const payload = {
+          name: document.getElementById('b2cName').value.trim(),
+          reach: document.getElementById('b2cReach').value.trim(),
+          offer: document.getElementById('b2cOffer').value,
+          area: document.getElementById('b2cArea').value.trim(),
+          notes: document.getElementById('b2cNotes').value.trim(),
+          source: 'obsidian-b2c-home',
+          submittedAt: new Date().toISOString()
+        };
+
+        const endpoint = (OBSIDIAN_CONFIG.FORM_ENDPOINT_URL || '').trim();
+        if (!endpoint) {
+          statusEl.textContent = '';
+          form.style.display = 'none';
+          confirmText.textContent = `Thanks, ${payload.name}. Your ${payload.offer} request is captured locally in preview mode. Set OBSIDIAN_CONFIG.FORM_ENDPOINT_URL to your Formspree, Make, or n8n webhook to route submissions live.`;
+          confirmation.classList.add('is-visible');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Sending…';
+        statusEl.textContent = 'Sending your request…';
+
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          statusEl.textContent = '';
+          form.style.display = 'none';
+          confirmText.textContent = `Thanks, ${payload.name}. Your ${payload.offer} request has been sent. We will follow up via ${payload.reach} within one business day.`;
+          confirmation.classList.add('is-visible');
+        } catch (err) {
+          statusEl.textContent = 'Could not reach the submission endpoint. Check your connection and try again.';
+        } finally {
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Send request';
+        }
+      });
+
+      document.getElementById('b2cResetBtn').addEventListener('click', () => {
+        form.reset();
+        form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+        confirmation.classList.remove('is-visible');
+        form.style.display = 'grid';
+        document.getElementById('b2cName').focus();
+      });
+    })();
+  </script>
+</body>
+</html>
