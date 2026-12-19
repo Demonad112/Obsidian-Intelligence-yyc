@@ -1,24 +1,28 @@
 # Obsidian Intelligence (Calgary, AB)
 
-Static website for **Obsidian Intelligence**, published via GitHub Pages at:
-`https://demonad112.github.io/Obsidian-Intelligence-yyc/`
+Static website for **Obsidian Intelligence** — AI Automation & Managed IT for Calgary & Foothills trades (`index.html`) and Calgary Home Wi-Fi & Telecom Bill Savings (`home.html`).
 
-## Pages
+## Live GitHub Pages URLs
 
-- **`index.html`** - B2B Flagship for Calgary & Foothills trades and SMBs (5 to 45 seats): Live AI Receptionist Simulator, 5-Layer Architecture Blueprint, Missed-Call ROI Calculator, Shop Readiness Self-Audit, Sourced Proof & Market Highlights, Competitive Starting Ranges (CAD), 3-Step Delivery Process, and Contact Form.
-- **`home.html`** - Calgary Home Wi-Fi & Telecom Bill Savings (B2C): Interactive Before vs. After Home Network Toggle, Calgary Router Qualification Checker, Carrier Savings Calculator & Live Retention Script Preview, B2C-to-B2B Bridge, FAQ Accordion, and Intake Form.
+- **B2B Flagship (Trades AI & Managed IT):** https://demonad112.github.io/Obsidian-Intelligence-yyc/
+- **B2C Home Wi-Fi & Telecom Bill Savings:** https://demonad112.github.io/Obsidian-Intelligence-yyc/home.html
 
-## Wiring Live Form & Booking Links
+## Structure
 
-Both `assets/app.js` (for `index.html`) and `home.html` expose `OBSIDIAN_CONFIG` at the top of the script:
+- `index.html` — B2B flagship landing page
+- `home.html` — B2C Calgary homeowner Wi-Fi & telecom savings page
+- `assets/styles.css` — B2B stylesheet
+- `assets/app.js` — B2B interactive simulator, stack inspector, ROI calculator, self-audit, and `OBSIDIAN_CONFIG`
+- `assets/hero-crystal.svg` & `assets/shop-bay.svg` — Responsive custom visuals
+- `.nojekyll` — Serves static files directly without Jekyll processing
+
+## Live Form & Booking Configuration
+
+Update `OBSIDIAN_CONFIG` at the top of `assets/app.js` (for `index.html`) and in the inline script of `home.html`:
 
 ```js
 const OBSIDIAN_CONFIG = {
-  FORM_ENDPOINT_URL: '', // Drop in a Formspree, Make, or n8n webhook URL
-  BOOKING_CALENDAR_URL: '' // Optional Cal.com or Calendly URL
+  FORM_ENDPOINT_URL: '',    // Formspree, Basin, Make, or n8n JSON POST endpoint
+  BOOKING_CALENDAR_URL: ''  // Cal.com or Calendly booking link
 };
 ```
-
-- When `FORM_ENDPOINT_URL` is blank, forms run in local preview mode.
-- When populated, submissions dispatch JSON via `fetch` with accessible loading (`Sending…`) and error states.
-- When `BOOKING_CALENDAR_URL` is populated, direct booking buttons appear automatically in the contact section and confirmation panel.
