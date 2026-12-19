@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0C11" />
+  <meta name="color-scheme" content="dark" />
+  <title>Obsidian Intelligence | AI Automation and Managed IT for Calgary Trades</title>
+  <meta name="description" content="Tell us what eats your week. Live AI receptionists, Microsoft 365, Huntress security, verified backups, and shop CCTV for Calgary trades and SMBs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top" translate="no" aria-label="Obsidian Intelligence home">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#C8AE76" stroke-width="1.4" fill="#171426" />
+          <path d="M12 2L12 12M21 7L12 12M3 7L12 12M12 22L12 12M21 17L12 12M3 17L12 12" stroke="#78C6FF" stroke-width="1.1" stroke-opacity="0.92" />
+        </svg>
+        <span>Obsidian Intelligence</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a class="nav-link" href="#demo">Live demo</a>
+        <a class="nav-link" href="#stack">Architecture</a>
+        <a class="nav-link" href="#calculator">Calculator</a>
+        <a class="nav-link" href="#pricing">Pricing</a>
+        <a class="nav-link" href="home.html">Home Wi-Fi</a>
+        <a class="nav-cta" href="#contact">Book a call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <canvas class="neural-canvas" id="neuralCanvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero-copy">
+          <h1 class="hero-title">Stop losing jobs to missed calls.</h1>
+          <p class="hero-sub">Tell us what eats your week. We will say what can be automated.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#contact">
+              <span>Book a call</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stage" id="heroStage">
+          <img
+            src="assets/hero-crystal.svg"
+            alt="Faceted obsidian crystal polyhedron with brushed gold wireframe seams and electric blue core filaments"
+            width="1200"
+            height="675"
+            decoding="sync"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="demo">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Hear how calls get booked after hours.</h2>
+          <p class="section-lead">Test a real Calgary intake workflow. Pick a call scenario and step through the conversation alongside the backend actions it triggers in real time.</p>
+        </div>
+
+        <div class="sim-controls-bar reveal">
+          <div class="segmented" role="group" aria-label="Choose call scenario" style="max-width: 620px;">
+            <button type="button" class="segment-btn sim-scenario-btn" data-scenario="noheat" aria-pressed="true">
+              <i class="fa-solid fa-temperature-arrow-down" aria-hidden="true"></i>
+              <span>No-heat emergency</span>
+            </button>
+            <button type="button" class="segment-btn sim-scenario-btn" data-scenario="leak" aria-pressed="false">
+              <i class="fa-solid fa-droplet" aria-hidden="true"></i>
+              <span>After-hours leak</span>
+            </button>
+            <button type="button" class="segment-btn sim-scenario-btn" data-scenario="panel" aria-pressed="false">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              <span>Commercial quote</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn-secondary" id="simPlayBtn">
+            <i class="fa-solid fa-play" aria-hidden="true" id="simPlayIcon"></i>
+            <span id="simPlayLabel">Replay call flow</span>
+          </button>
+        </div>
+
+        <div class="sim-grid reveal">
+          <div class="sim-transcript-pane">
+            <div>
+              <div class="sim-pane-head">
+                <h3 class="sim-pane-title">
+                  <i class="fa-solid fa-wave-square" aria-hidden="true"></i>
+                  <span id="simScenarioTitle">HVAC after-hours dispatch</span>
+                </h3>
+                <span class="sim-latency" id="simLatency">Turn speed: 340 ms</span>
+              </div>
+              <div class="transcript-feed" id="transcriptFeed" aria-live="polite" style="margin-top: 1.15rem;"></div>
+            </div>
+
+            <div class="sim-progress-track" aria-hidden="true">
+              <div class="sim-progress-bar" id="simProgressBar"></div>
+            </div>
+          </div>
+
+          <div class="sim-actions-pane">
+            <div class="sim-pane-head" style="padding-bottom: 0.9rem;">
+              <h3 class="sim-pane-title">
+                <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                <span>Automated actions</span>
+              </h3>
+            </div>
+
+            <ul class="action-list" id="actionList" aria-live="polite"></ul>
+
+            <div class="sim-footer-metrics">
+              <div>
+                <p class="mini-stat-label">Calendar &amp; SMS handoff</p>
+                <p class="mini-stat-val" id="simHandoffVal">100% logged</p>
+              </div>
+              <div>
+                <p class="mini-stat-label">Voicemail drop risk</p>
+                <p class="mini-stat-val" style="color: var(--ok);">0% missed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Every layer engineered for small-shop uptime.</h2>
+          <p class="section-lead">Inspect how your phones, Microsoft 365 workspace, Huntress endpoint security, backups, and cameras fit together with clear ownership and zero blind spots.</p>
+        </div>
+
+        <div class="stack-grid reveal">
+          <div class="stack-rail" role="tablist" aria-label="Architecture layers">
+            <button type="button" class="stack-tab" role="tab" aria-selected="true" aria-controls="stackDetail" data-layer="voice">
+              <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+              <span>
+                <span class="stack-tab-title">Voice and intake</span>
+                <span class="stack-tab-sub">AI receptionist, dispatch SMS, CRM sync</span>
+              </span>
+              <i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size: 0.75rem;"></i>
+            </button>
+
+            <button type="button" class="stack-tab" role="tab" aria-selected="false" aria-controls="stackDetail" data-layer="identity">
+              <i class="fa-solid fa-id-badge" aria-hidden="true"></i>
+              <span>
+                <span class="stack-tab-title">Identity and Microsoft 365</span>
+                <span class="stack-tab-sub">MFA, SharePoint, role permissions</span>
+              </span>
+              <i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size: 0.75rem;"></i>
+            </button>
+
+            <button type="button" class="stack-tab" role="tab" aria-selected="false" aria-controls="stackDetail" data-layer="security">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <span>
+                <span class="stack-tab-title">Huntress endpoint defense</span>
+                <span class="stack-tab-sub">Managed EDR, host isolation, phishing guard</span>
+              </span>
+              <i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size: 0.75rem;"></i>
+            </button>
+
+            <button type="button" class="stack-tab" role="tab" aria-selected="false" aria-controls="stackDetail" data-layer="backup">
+              <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+              <span>
+                <span class="stack-tab-title">Immutable 3-2-1 backup</span>
+                <span class="stack-tab-sub">Offsite snapshots and tested restores</span>
+              </span>
+              <i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size: 0.75rem;"></i>
+            </button>
+
+            <button type="button" class="stack-tab" role="tab" aria-selected="false" aria-controls="stackDetail" data-layer="cctv">
+              <i class="fa-solid fa-video" aria-hidden="true"></i>
+              <span>
+                <span class="stack-tab-title">Shop CCTV and yard access</span>
+                <span class="stack-tab-sub">Night optics, encrypted NVR, mobile alerts</span>
+              </span>
+              <i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size: 0.75rem;"></i>
+            </button>
+          </div>
+
+          <div class="stack-detail" id="stackDetail" role="tabpanel" aria-live="polite">
+            <div class="stack-detail-head">
+              <div class="stack-detail-icon">
+                <i id="layerIcon" class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+              </div>
+              <h3 id="layerTitle">Voice and intake</h3>
+            </div>
+            <p class="stack-detail-desc" id="layerDesc"></p>
+
+            <div class="flow-diagram" aria-label="System data flow">
+              <div class="flow-nodes">
+                <div class="flow-node" id="flowNode1"></div>
+                <i class="fa-solid fa-arrow-right flow-arrow" aria-hidden="true"></i>
+                <div class="flow-node" id="flowNode2"></div>
+                <i class="fa-solid fa-arrow-right flow-arrow" aria-hidden="true"></i>
+                <div class="flow-node" id="flowNode3"></div>
+              </div>
+            </div>
+
+            <ul class="spec-list" id="layerSpecs"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="calculator">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">See what unanswered calls cost your shop every year.</h2>
+          <p class="section-lead">Pick your trade to load typical Calgary ticket sizes, then adjust the sliders to match a normal week on your phones.</p>
+        </div>
+
+        <div class="calc-grid reveal">
+          <div>
+            <div class="segmented" role="group" aria-label="Select trade" style="margin-bottom: 2rem;">
+              <button type="button" class="segment-btn trade-btn" data-trade="HVAC" aria-pressed="true">HVAC</button>
+              <button type="button" class="segment-btn trade-btn" data-trade="Plumbing" aria-pressed="false">Plumbing</button>
+              <button type="button" class="segment-btn trade-btn" data-trade="Electrical" aria-pressed="false">Electrical</button>
+              <button type="button" class="segment-btn trade-btn" data-trade="Roofing" aria-pressed="false">Roofing</button>
+              <button type="button" class="segment-btn trade-btn" data-trade="General" aria-pressed="false">General</button>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="missedCalls">Missed calls per week</label>
+                <span class="slider-value" id="missedCallsVal">8 calls</span>
+              </div>
+              <input id="missedCalls" type="range" min="1" max="30" step="1" value="8" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="jobValue">Average job value (CAD)</label>
+                <span class="slider-value" id="jobValueVal">$1,400</span>
+              </div>
+              <input id="jobValue" type="range" min="250" max="15000" step="50" value="1400" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="closeRate">Close rate on answered calls</label>
+                <span class="slider-value" id="closeRateVal">35%</span>
+              </div>
+              <input id="closeRate" type="range" min="15" max="65" step="5" value="35" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label class="slider-label" for="adminHours">Admin hours reclaimed per week</label>
+                <span class="slider-value" id="adminHoursVal">7 hrs</span>
+              </div>
+              <input id="adminHours" type="range" min="2" max="25" step="1" value="7" />
+            </div>
+          </div>
+
+          <div class="calc-output" aria-live="polite">
+            <div class="metric-row">
+              <p class="metric-label">Projected annual revenue recovered</p>
+              <p class="metric-figure is-accent" id="annualRecovery">$142,688</p>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" id="recoveryBar"></div>
+              </div>
+              <p class="calc-note">Models a conservative 70% automated capture rate across 52 weeks of missed calls.</p>
+            </div>
+
+            <div class="metric-row">
+              <p class="metric-label">Monthly revenue back on the books</p>
+              <p class="metric-figure" id="monthlyRecovery">$11,891</p>
+            </div>
+
+            <div class="metric-row">
+              <p class="metric-label">Annual admin hours returned</p>
+              <p class="metric-figure" id="annualHours">364 hrs</p>
+            </div>
+
+            <div class="calc-cta-wrap">
+              <button type="button" class="btn-primary" id="applyCalcBtn">
+                <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i>
+                <span id="applyCalcLabel">Carry $142,688 estimate to audit</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="audit">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Check where your shop is exposed right now.</h2>
+          <p class="section-lead">Select any gaps that sound familiar. Your readiness score updates live and can be sent straight into your review brief.</p>
+        </div>
+
+        <div class="audit-grid reveal">
+          <div class="audit-list" role="group" aria-label="Operational risk checks">
+            <label class="audit-row" for="chkVoicemail">
+              <input type="checkbox" id="chkVoicemail" data-weight="25" data-label="After-hours calls rolling to voicemail" checked />
+              <span>
+                <span class="audit-row-title">After-hours calls roll to voicemail</span>
+                <span class="audit-row-desc">Urgent repair callers hang up and book the next contractor on Google.</span>
+              </span>
+            </label>
+
+            <label class="audit-row" for="chkPasswords">
+              <input type="checkbox" id="chkPasswords" data-weight="20" data-label="Shared passwords across crew devices" />
+              <span>
+                <span class="audit-row-title">Shared passwords across office or field devices</span>
+                <span class="audit-row-desc">Departing staff keep access to quotes, vendor portals, and schedules.</span>
+              </span>
+            </label>
+
+            <label class="audit-row" for="chkMfa">
+              <input type="checkbox" id="chkMfa" data-weight="25" data-label="No MFA enforced on Microsoft 365" checked />
+              <span>
+                <span class="audit-row-title">No MFA enforced on Microsoft 365 email</span>
+                <span class="audit-row-desc">One phished login lets attackers intercept invoices and wire instructions.</span>
+              </span>
+            </label>
+
+            <label class="audit-row" for="chkBackup">
+              <input type="checkbox" id="chkBackup" data-weight="20" data-label="No test-restored offsite backup in 90 days" />
+              <span>
+                <span class="audit-row-title">Backups have not been test-restored in 90 days</span>
+                <span class="audit-row-desc">Unverified backups frequently fail when ransomware or hardware dies.</span>
+              </span>
+            </label>
+
+            <label class="audit-row" for="chkCctv">
+              <input type="checkbox" id="chkCctv" data-weight="10" data-label="Yard or bay cameras lack remote alerts" />
+              <span>
+                <span class="audit-row-title">Yard, bay, or tool-room cameras lack remote alerts</span>
+                <span class="audit-row-desc">After-hours intrusion or fleet damage goes unnoticed until morning.</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="audit-score-panel" aria-live="polite">
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="8" />
+                <circle class="gauge-arc" id="gaugeArc" cx="50" cy="50" r="42" fill="none" stroke="#F0B663" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="132" />
+              </svg>
+              <div>
+                <p class="score-num" id="auditScoreNum">50/100</p>
+                <p class="score-status" id="auditScoreStatus">Moderate exposure</p>
+              </div>
+            </div>
+
+            <p class="score-summary" id="auditSummary">Two checked gaps leave leads and company email exposed. Fixing intake automation and Microsoft 365 MFA removes the fastest losses first.</p>
+
+            <button type="button" class="btn-secondary" id="applyAuditBtn">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <span>Attach checked gaps to my review</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="trades">
+      <div class="container">
+        <div class="split-grid">
+          <div class="shop-media reveal">
+            <img
+              src="assets/shop-bay.svg"
+              alt="Clean modern Calgary commercial trade workshop bay at dusk with copper conduit, brushed steel benches, and warm brass lighting"
+              width="1100"
+              height="733"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="reveal">
+            <h2 class="section-title">Built for shops that cannot afford downtime.</h2>
+            <p class="section-lead">When your crew is on a roof or inside a mechanical room, voicemail loses the bid. When a malicious email hits an estimating laptop, billing stops cold. Obsidian Intelligence delivers ROI-first automation, reliable IT, and physical security for owner-operated businesses across Calgary and the Foothills.</p>
+
+            <ul class="facts-list">
+              <li>
+                <span class="fact-key">Service area</span>
+                <span class="fact-val">Calgary, Okotoks, Airdrie, and the Foothills corridor</span>
+              </li>
+              <li>
+                <span class="fact-key">Best fit</span>
+                <span class="fact-val">Trades and SMBs with 5 to 45 seats across shop, office, and trucks</span>
+              </li>
+              <li>
+                <span class="fact-key">Security baseline</span>
+                <span class="fact-val">Zero-trust MFA, Huntress managed detection, quarterly restore drills</span>
+              </li>
+              <li>
+                <span class="fact-key">Support style</span>
+                <span class="fact-val">Direct local engineering with transparent fixed-scope monthly billing</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proof">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Why Calgary trades automate intake and harden accounts first.</h2>
+          <p class="section-lead">Verified industry and Canadian data behind missed-call capture, enforced MFA, and tested backups.</p>
+        </div>
+
+        <div class="proof-grid">
+          <article class="proof-item reveal">
+            <div class="proof-stat">38% missed</div>
+            <p class="proof-desc">Home-service contractors miss 38% of inbound calls on average (84% after hours), and 72% of missed callers hang up without leaving a voicemail.</p>
+            <a class="proof-source" href="https://runclockwork.com/research/missed-call-crisis" target="_blank" rel="noopener noreferrer">
+              <span>Clockwork 2026 Contractor Call Study</span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="proof-item reveal">
+            <div class="proof-stat">82% call next</div>
+            <p class="proof-desc">82% of consumers say they will call a competitor if nobody answers their call, turning unanswered rings during field work into immediate lost jobs.</p>
+            <a class="proof-source" href="https://centrocdx.com/home-services-missed-calls/" target="_blank" rel="noopener noreferrer">
+              <span>Centro / CallRail Home Services Report</span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="proof-item reveal">
+            <div class="proof-stat">55% fraud &amp; scams</div>
+            <p class="proof-desc">55% of Canadian businesses hit by a cyber incident in 2025 faced scams and fraud (up from 44% in 2021), with 15% of small businesses reporting an incident.</p>
+            <a class="proof-source" href="https://www150.statcan.gc.ca/n1/daily-quotidien/261021/dq261021b-eng.htm" target="_blank" rel="noopener noreferrer">
+              <span>Statistics Canada (Oct 2026)</span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </article>
+
+          <article class="proof-item reveal">
+            <div class="proof-stat">99.9%+ without MFA</div>
+            <p class="proof-desc">Microsoft reports that more than 99.9% of compromised accounts lack multi-factor authentication, making enforced MFA the fastest identity safeguard for small crews.</p>
+            <a class="proof-source" href="https://learn.microsoft.com/en-us/partner-center/security/security-at-your-organization" target="_blank" rel="noopener noreferrer">
+              <span>Microsoft Partner Security Guidance</span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Estimated starting ranges in Calgary.</h2>
+          <p class="section-lead">Placeholder starting ranges in CAD benchmarked against Calgary and Alberta SMB market rates. Final pricing is scoped in writing after a 20-minute review.</p>
+        </div>
+
+        <div class="pricing-wrap reveal">
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">Starting range (CAD)</th>
+                <th scope="col">What is included</th>
+                <th scope="col">Best fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="pricing-pkg">AI receptionist and intake</td>
+                <td class="pricing-range">
+                  $249 to $599 / month
+                  <span class="pricing-sub">One-time build and routing setup scoped separately</span>
+                </td>
+                <td>24/7 AI call answering, after-hours emergency routing, SMS dispatch summaries, calendar or CRM sync, and searchable call transcripts.</td>
+                <td>HVAC, plumbing, electrical, and roofing crews losing urgent jobs on site or after 5 pm.</td>
+              </tr>
+              <tr>
+                <td class="pricing-pkg">Managed IT, Microsoft 365, and Huntress</td>
+                <td class="pricing-range">
+                  $135 to $195 / user / month
+                  <span class="pricing-sub">Scales cleanly for 5 to 45 seats</span>
+                </td>
+                <td>Microsoft 365 tenant administration, enforced MFA, Huntress managed endpoint detection, automated patching, and local Calgary support.</td>
+                <td>Owner-operated shops and offices needing predictable IT security without hiring in-house.</td>
+              </tr>
+              <tr>
+                <td class="pricing-pkg">Full shop bundle with backup and CCTV</td>
+                <td class="pricing-range">
+                  $1,250 to $2,400 / month
+                  <span class="pricing-sub">Camera and NVR hardware quoted at cost</span>
+                </td>
+                <td>Everything in AI intake and Managed IT, plus immutable 3-2-1 backups with quarterly restore tests and commercial shop or yard camera monitoring.</td>
+                <td>Established Calgary and Foothills trades consolidating automation, IT, and site security under one team.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="pricing-note reveal">Estimated starting ranges (placeholder pending final scoping). Final quotes depend on seat count, call minutes, and site hardware requirements. No long-term lock-in on starter automation pilots.</p>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title">Move from manual bottlenecks to working systems.</h2>
+          <p class="section-lead">No drawn-out consulting decks. We scope the highest-return fix first and put it into production cleanly.</p>
+        </div>
+
+        <ol class="process-list">
+          <li class="process-step reveal">
+            <span class="step-index"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> 1.</span>
+            <h3>Map what eats the week</h3>
+            <p>A focused 20-minute review of missed calls, quoting follow-ups, IT headaches, and shop security gaps to rank where money leaks first.</p>
+          </li>
+
+          <li class="process-step reveal">
+            <span class="step-index"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> 2.</span>
+            <h3>Build and connect</h3>
+            <p>We deploy your AI receptionist, Microsoft 365 setup, Huntress protection, or camera system around the calendar and tools your crew already trusts.</p>
+          </li>
+
+          <li class="process-step reveal">
+            <span class="step-index"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> 3.</span>
+            <h3>Monitor and tune</h3>
+            <p>Ongoing oversight of call logs, endpoint alerts, and backup restores keeps everything running reliably through peak Calgary service seasons.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <svg class="facet-strip" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="1440" height="54" fill="#13111A" />
+      <polygon points="0,0 130,0 65,54" fill="#1B162C" />
+      <polygon points="130,0 265,54 130,54" fill="#171324" />
+      <polygon points="265,54 395,0 510,54" fill="#1E1833" />
+      <polygon points="510,54 630,0 740,54" fill="#181427" />
+      <polygon points="740,54 885,0 990,54" fill="#211A3A" />
+      <polygon points="990,54 1110,0 1195,54" fill="#A78BFA" fill-opacity="0.88" />
+      <polygon points="1195,54 1315,0 1440,54" fill="#1B162C" />
+      <line x1="0" y1="53.5" x2="1440" y2="53.5" stroke="#C8AE76" stroke-opacity="0.22" stroke-width="1" />
+    </svg>
+
+    <section class="section contact-band" id="contact" style="border-top: 0;">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal">
+            <h2 class="section-title">Tell us what eats your week.</h2>
+            <p class="section-lead">Share your trade and biggest bottleneck. We reply within one business day with a plain-English breakdown of what can be automated first.</p>
+
+            <ul class="contact-commitments">
+              <li>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span>Written ROI breakdown before you commit to any build</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span>No long-term lock-in on starter automation pilots</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span>You retain ownership of all domains, data, and credentials</span>
+              </li>
+            </ul>
+
+            <div class="booking-slot" id="bookingSlot" hidden>
+              <p>Prefer to pick a time immediately?</p>
+              <a class="booking-link" id="bookingLink" href="#" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                <span>Book a 20-minute review</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="contactName">Your name</label>
+                  <input id="contactName" name="name" type="text" autocomplete="name" required placeholder="Jordan Miller…" />
+                </div>
+                <div class="field">
+                  <label for="businessName">Company name</label>
+                  <input id="businessName" name="company" type="text" autocomplete="organization" required placeholder="Foothills Mechanical…" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="contactReach">Phone or email</label>
+                  <input id="contactReach" name="reach" type="text" spellcheck="false" autocomplete="email" required placeholder="(403) 555-0194 or email…" />
+                </div>
+                <div class="field">
+                  <label for="contactTrade">Trade or industry</label>
+                  <select id="contactTrade" name="trade">
+                    <option value="HVAC">HVAC</option>
+                    <option value="Plumbing">Plumbing</option>
+                    <option value="Electrical">Electrical</option>
+                    <option value="Roofing">Roofing</option>
+                    <option value="General">General contracting or SMB</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="contactBottleneck">What eats your week?</label>
+                <textarea id="contactBottleneck" name="bottleneck" required placeholder="Missed calls after 5 pm, slow quote follow-ups, Microsoft 365 issues, or shop cameras…"></textarea>
+              </div>
+
+              <div>
+                <button type="submit" class="btn-primary" id="submitBtn">
+                  <span id="submitBtnLabel">Request your review</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="form-confirmation" id="formConfirmation" aria-live="polite">
+              <h3>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span>Brief captured for review.</span>
+              </h3>
+              <p id="confirmationText"></p>
+              <div class="confirmation-actions">
+                <a class="booking-link" id="confirmBookingLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                  <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                  <span>Book a 20-minute slot</span>
+                </a>
+                <button type="button" class="nav-cta" id="resetFormBtn">
+                  <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                  <span>Send another note</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark" href="#top" translate="no" style="font-size: 1.05rem;">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width: 18px; height: 18px;">
+          <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#C8AE76" stroke-width="1.4" fill="#171426" />
+          <path d="M12 2L12 12M21 7L12 12M3 7L12 12M12 22L12 12M21 17L12 12M3 17L12 12" stroke="#78C6FF" stroke-width="1.1" stroke-opacity="0.9" />
+        </svg>
+        <span>Obsidian Intelligence</span>
+      </a>
+
+      <div class="footer-links">
+        <a class="nav-link" href="#demo">Live demo</a>
+        <a class="nav-link" href="#stack">Architecture</a>
+        <a class="nav-link" href="#pricing">Pricing</a>
+        <a class="nav-link" href="#audit">Risk audit</a>
+        <a class="nav-link" href="home.html">Home Wi-Fi &amp; Bill Savings</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </div>
+
+      <p class="footer-copy">Calgary, Alberta. © 2026 <span translate="no">Obsidian Intelligence</span>.</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
