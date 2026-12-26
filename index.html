@@ -6,7 +6,20 @@
   <meta name="theme-color" content="#0D0C11" />
   <meta name="color-scheme" content="dark" />
   <title>Obsidian Intelligence | AI Automation and Managed IT for Calgary Trades</title>
-  <meta name="description" content="Tell us what eats your week. Live AI receptionists, Microsoft 365, Huntress security, verified backups, and shop CCTV for Calgary trades and SMBs." />
+  <meta name="description" content="AI receptionists, Microsoft 365, Huntress security, tested backups, and shop CCTV for Calgary trades and small businesses." />
+  <link rel="canonical" href="https://demonad112.github.io/Obsidian-Intelligence-yyc/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Obsidian Intelligence" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:title" content="Obsidian Intelligence | AI Automation and Managed IT for Calgary Trades" />
+  <meta property="og:description" content="AI receptionists, Microsoft 365, Huntress security, tested backups, and shop CCTV for Calgary trades and small businesses." />
+  <meta property="og:url" content="https://demonad112.github.io/Obsidian-Intelligence-yyc/" />
+  <meta property="og:image" content="https://demonad112.github.io/Obsidian-Intelligence-yyc/assets/share-business.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Obsidian Intelligence. Stop losing jobs to missed calls." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
@@ -32,7 +45,7 @@
       </button>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary">
-        <a class="nav-link" href="#demo">Live demo</a>
+        <a class="nav-link" href="#demo">Sample calls</a>
         <a class="nav-link" href="#stack">Architecture</a>
         <a class="nav-link" href="#calculator">Calculator</a>
         <a class="nav-link" href="#pricing">Pricing</a>
@@ -73,8 +86,8 @@
     <section class="section section-alt" id="demo">
       <div class="container">
         <div class="section-head reveal">
-          <h2 class="section-title">Hear how calls get booked after hours.</h2>
-          <p class="section-lead">Test a real Calgary intake workflow. Pick a call scenario and step through the conversation alongside the backend actions it triggers in real time.</p>
+          <h2 class="section-title">See how calls get booked after hours.</h2>
+          <p class="section-lead">Pick a sample call and step through a scripted conversation, alongside the actions an AI receptionist would trigger.</p>
         </div>
 
         <div class="sim-controls-bar reveal">
@@ -107,7 +120,7 @@
                   <i class="fa-solid fa-wave-square" aria-hidden="true"></i>
                   <span id="simScenarioTitle">HVAC after-hours dispatch</span>
                 </h3>
-                <span class="sim-latency" id="simLatency">Turn speed: 340 ms</span>
+                <span class="sim-latency">Scripted example</span>
               </div>
               <div class="transcript-feed" id="transcriptFeed" aria-live="polite" style="margin-top: 1.15rem;"></div>
             </div>
@@ -130,11 +143,11 @@
             <div class="sim-footer-metrics">
               <div>
                 <p class="mini-stat-label">Calendar &amp; SMS handoff</p>
-                <p class="mini-stat-val" id="simHandoffVal">100% logged</p>
+                <p class="mini-stat-val" >Logged</p>
               </div>
               <div>
-                <p class="mini-stat-label">Voicemail drop risk</p>
-                <p class="mini-stat-val" style="color: var(--ok);">0% missed</p>
+                <p class="mini-stat-label">Sent to voicemail</p>
+                <p class="mini-stat-val" style="color: var(--ok);">No</p>
               </div>
             </div>
           </div>
@@ -151,7 +164,7 @@
 
         <div class="stack-grid reveal">
           <div class="stack-rail" role="tablist" aria-label="Architecture layers">
-            <button type="button" class="stack-tab" role="tab" aria-selected="true" aria-controls="stackDetail" data-layer="voice">
+            <button type="button" class="stack-tab" role="tab" aria-selected="true" id="stackTab-voice" aria-controls="stackDetail" data-layer="voice">
               <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
               <span>
                 <span class="stack-tab-title">Voice and intake</span>
@@ -160,7 +173,7 @@
               <i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size: 0.75rem;"></i>
             </button>
 
-            <button type="button" class="stack-tab" role="tab" aria-selected="false" aria-controls="stackDetail" data-layer="identity">
+            <button type="button" class="stack-tab" role="tab" aria-selected="false" id="stackTab-identity" aria-controls="stackDetail" data-layer="identity">
               <i class="fa-solid fa-id-badge" aria-hidden="true"></i>
               <span>
                 <span class="stack-tab-title">Identity and Microsoft 365</span>
@@ -169,7 +182,7 @@
               <i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size: 0.75rem;"></i>
             </button>
 
-            <button type="button" class="stack-tab" role="tab" aria-selected="false" aria-controls="stackDetail" data-layer="security">
+            <button type="button" class="stack-tab" role="tab" aria-selected="false" id="stackTab-security" aria-controls="stackDetail" data-layer="security">
               <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
               <span>
                 <span class="stack-tab-title">Huntress endpoint defense</span>
@@ -178,7 +191,7 @@
               <i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size: 0.75rem;"></i>
             </button>
 
-            <button type="button" class="stack-tab" role="tab" aria-selected="false" aria-controls="stackDetail" data-layer="backup">
+            <button type="button" class="stack-tab" role="tab" aria-selected="false" id="stackTab-backup" aria-controls="stackDetail" data-layer="backup">
               <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
               <span>
                 <span class="stack-tab-title">Immutable 3-2-1 backup</span>
@@ -187,7 +200,7 @@
               <i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size: 0.75rem;"></i>
             </button>
 
-            <button type="button" class="stack-tab" role="tab" aria-selected="false" aria-controls="stackDetail" data-layer="cctv">
+            <button type="button" class="stack-tab" role="tab" aria-selected="false" id="stackTab-cctv" aria-controls="stackDetail" data-layer="cctv">
               <i class="fa-solid fa-video" aria-hidden="true"></i>
               <span>
                 <span class="stack-tab-title">Shop CCTV and yard access</span>
@@ -226,7 +239,7 @@
       <div class="container">
         <div class="section-head reveal">
           <h2 class="section-title">See what unanswered calls cost your shop every year.</h2>
-          <p class="section-lead">Pick your trade to load typical Calgary ticket sizes, then adjust the sliders to match a normal week on your phones.</p>
+          <p class="section-lead">Pick your trade to load example numbers, then adjust the sliders to match a normal week on your phones.</p>
         </div>
 
         <div class="calc-grid reveal">
@@ -274,12 +287,12 @@
 
           <div class="calc-output" aria-live="polite">
             <div class="metric-row">
-              <p class="metric-label">Projected annual revenue recovered</p>
+              <p class="metric-label">Estimated annual revenue recovered</p>
               <p class="metric-figure is-accent" id="annualRecovery">$142,688</p>
               <div class="bar-track" aria-hidden="true">
                 <div class="bar-fill" id="recoveryBar"></div>
               </div>
-              <p class="calc-note">Models a conservative 70% automated capture rate across 52 weeks of missed calls.</p>
+              <p class="calc-note">An estimate, not a promise. It assumes 70% of missed calls get answered instead and that each one is a new job inquiry, over 52 weeks.</p>
             </div>
 
             <div class="metric-row">
@@ -295,7 +308,7 @@
             <div class="calc-cta-wrap">
               <button type="button" class="btn-primary" id="applyCalcBtn">
                 <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i>
-                <span id="applyCalcLabel">Carry $142,688 estimate to audit</span>
+                <span id="applyCalcLabel">Add $142,688 estimate to my request</span>
               </button>
             </div>
           </div>
@@ -420,13 +433,13 @@
       <div class="container">
         <div class="section-head reveal">
           <h2 class="section-title">Why Calgary trades automate intake and harden accounts first.</h2>
-          <p class="section-lead">Verified industry and Canadian data behind missed-call capture, enforced MFA, and tested backups.</p>
+          <p class="section-lead">Published US and Canadian research on missed calls, cyber incidents, and MFA.</p>
         </div>
 
         <div class="proof-grid">
           <article class="proof-item reveal">
             <div class="proof-stat">38% missed</div>
-            <p class="proof-desc">Home-service contractors miss 38% of inbound calls on average (84% after hours), and 72% of missed callers hang up without leaving a voicemail.</p>
+            <p class="proof-desc">In a study of 1,247 US home-service contractors, the average contractor missed 38% of calls (84% after hours without an answering service), and 72% of callers who got no answer left no voicemail.</p>
             <a class="proof-source" href="https://runclockwork.com/research/missed-call-crisis" target="_blank" rel="noopener noreferrer">
               <span>Clockwork 2026 Contractor Call Study</span>
               <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
@@ -435,16 +448,16 @@
 
           <article class="proof-item reveal">
             <div class="proof-stat">82% call next</div>
-            <p class="proof-desc">82% of consumers say they will call a competitor if nobody answers their call, turning unanswered rings during field work into immediate lost jobs.</p>
-            <a class="proof-source" href="https://centrocdx.com/home-services-missed-calls/" target="_blank" rel="noopener noreferrer">
-              <span>Centro / CallRail Home Services Report</span>
+            <p class="proof-desc">82% of US consumers say they will call a competitor if a business does not answer.</p>
+            <a class="proof-source" href="https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever" target="_blank" rel="noopener noreferrer">
+              <span>CallRail consumer survey (Sept 2025)</span>
               <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
           </article>
 
           <article class="proof-item reveal">
             <div class="proof-stat">55% fraud &amp; scams</div>
-            <p class="proof-desc">55% of Canadian businesses hit by a cyber incident in 2025 faced scams and fraud (up from 44% in 2021), with 15% of small businesses reporting an incident.</p>
+            <p class="proof-desc">Of the Canadian businesses hit by a cyber incident in 2025, 55% faced scams and fraud (up from 44% in 2021). 15% of small businesses were hit by an incident.</p>
             <a class="proof-source" href="https://www150.statcan.gc.ca/n1/daily-quotidien/261021/dq261021b-eng.htm" target="_blank" rel="noopener noreferrer">
               <span>Statistics Canada (Oct 2026)</span>
               <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
@@ -453,7 +466,7 @@
 
           <article class="proof-item reveal">
             <div class="proof-stat">99.9%+ without MFA</div>
-            <p class="proof-desc">Microsoft reports that more than 99.9% of compromised accounts lack multi-factor authentication, making enforced MFA the fastest identity safeguard for small crews.</p>
+            <p class="proof-desc">Microsoft reports that more than 99.9% of compromised accounts do not have multi-factor authentication.</p>
             <a class="proof-source" href="https://learn.microsoft.com/en-us/partner-center/security/security-at-your-organization" target="_blank" rel="noopener noreferrer">
               <span>Microsoft Partner Security Guidance</span>
               <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
@@ -467,7 +480,7 @@
       <div class="container">
         <div class="section-head reveal">
           <h2 class="section-title">Estimated starting ranges in Calgary.</h2>
-          <p class="section-lead">Placeholder starting ranges in CAD benchmarked against Calgary and Alberta SMB market rates. Final pricing is scoped in writing after a 20-minute review.</p>
+          <p class="section-lead">Estimated ranges in CAD. Final pricing is scoped in writing after a 20-minute review.</p>
         </div>
 
         <div class="pricing-wrap reveal">
@@ -512,7 +525,7 @@
           </table>
         </div>
 
-        <p class="pricing-note reveal">Estimated starting ranges (placeholder pending final scoping). Final quotes depend on seat count, call minutes, and site hardware requirements. No long-term lock-in on starter automation pilots.</p>
+        <p class="pricing-note reveal">These are estimates, not quotes. Final quotes depend on seat count, call minutes, and site hardware requirements. No long-term lock-in on starter automation pilots.</p>
       </div>
     </section>
 
@@ -579,6 +592,7 @@
               </li>
             </ul>
 
+            <div class="direct-contact" id="directContact" hidden></div>
             <div class="booking-slot" id="bookingSlot" hidden>
               <p>Prefer to pick a time immediately?</p>
               <a class="booking-link" id="bookingLink" href="#" target="_blank" rel="noopener noreferrer">
@@ -589,7 +603,12 @@
           </div>
 
           <div class="reveal">
-            <form class="contact-form" id="contactForm" novalidate>
+            <p class="form-closed" id="formClosed"><strong>This form isn't taking requests yet.</strong> Nothing you type here is sent or saved.</p>
+            <form class="contact-form" id="contactForm" method="post" novalidate>
+              <div class="hp-wrap" aria-hidden="true">
+                <label for="hpField">Leave this empty</label>
+                <input id="hpField" name="hp_field" type="text" tabindex="-1" autocomplete="off" />
+              </div>
               <div class="form-row-2">
                 <div class="field">
                   <label for="contactName">Your name</label>
@@ -624,18 +643,18 @@
               </div>
 
               <div>
-                <button type="submit" class="btn-primary" id="submitBtn">
-                  <span id="submitBtnLabel">Request your review</span>
+                <button type="submit" class="btn-primary" id="submitBtn" aria-describedby="formClosed" disabled>
+                  <span id="submitBtnLabel">Requests not open yet</span>
                   <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </button>
               </div>
               <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
             </form>
 
-            <div class="form-confirmation" id="formConfirmation" aria-live="polite">
-              <h3>
+            <div class="form-confirmation" id="formConfirmation">
+              <h3 id="confirmationTitle" tabindex="-1">
                 <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                <span>Brief captured for review.</span>
+                <span>Request sent.</span>
               </h3>
               <p id="confirmationText"></p>
               <div class="confirmation-actions">
@@ -666,7 +685,7 @@
       </a>
 
       <div class="footer-links">
-        <a class="nav-link" href="#demo">Live demo</a>
+        <a class="nav-link" href="#demo">Sample calls</a>
         <a class="nav-link" href="#stack">Architecture</a>
         <a class="nav-link" href="#pricing">Pricing</a>
         <a class="nav-link" href="#audit">Risk audit</a>
@@ -678,6 +697,8 @@
     </div>
   </footer>
 
+  <script src="assets/config.js" defer></script>
+  <script src="assets/shared.js" defer></script>
   <script src="assets/app.js" defer></script>
 </body>
 </html>
