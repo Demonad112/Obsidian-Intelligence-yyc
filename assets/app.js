@@ -1,9 +1,5 @@
-const OBSIDIAN_CONFIG = {
-  FORM_ENDPOINT_URL: '', // Drop in a Formspree, Make, or n8n webhook URL to enable live JSON POST
-  BOOKING_CALENDAR_URL: '' // Optional Cal.com or Calendly URL for direct slot booking
-};
-
 (() => {
+  const site = window.ObsidianSite;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Header scroll separation + subtle hero parallax
@@ -129,26 +125,6 @@ const OBSIDIAN_CONFIG = {
     drawFrame();
   }
 
-  // Mobile nav toggle
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
-  navToggle.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('is-open');
-    navToggle.setAttribute('aria-expanded', String(open));
-    navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    navToggle.innerHTML = open
-      ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
-      : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
-  });
-  navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('is-open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.setAttribute('aria-label', 'Open navigation menu');
-      navToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
-    });
-  });
-
   // Scroll reveal
   if (!prefersReduced && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries, obs) => {
@@ -165,11 +141,10 @@ const OBSIDIAN_CONFIG = {
     });
   }
 
-  // 1. Live AI Receptionist Simulator
+  // 1. Scripted sample calls
   const scenarios = {
     noheat: {
       title: 'HVAC after-hours dispatch',
-      latency: 'Turn speed: 340 ms',
       turns: [
         { role: 'Caller', text: '“It is minus 24 in Lake Bonavista and our furnace just shut off.”' },
         { role: 'AI Agent', text: '“I can get an on-call technician scheduled tonight. Is the thermostat screen blank, or is the blower still running?”' },
@@ -185,7 +160,6 @@ const OBSIDIAN_CONFIG = {
     },
     leak: {
       title: 'Plumbing emergency intake',
-      latency: 'Turn speed: 310 ms',
       turns: [
         { role: 'Caller', text: '“There is water pooling under our main shutoff valve in Okotoks.”' },
         { role: 'AI Agent', text: '“Turn the valve clockwise gently only if it feels safe, and I will hold our next urgent arrival window for you.”' },
@@ -201,7 +175,6 @@ const OBSIDIAN_CONFIG = {
     },
     panel: {
       title: 'Commercial electrical quote',
-      latency: 'Turn speed: 365 ms',
       turns: [
         { role: 'Caller', text: '“We need a 200-amp sub-panel quote for a bay off Barlow Trail.”' },
         { role: 'AI Agent', text: '“Happy to set up a walkthrough. Do you have existing load calculations or preferred walkthrough days?”' },
@@ -222,7 +195,6 @@ const OBSIDIAN_CONFIG = {
   const feedEl = document.getElementById('transcriptFeed');
   const actionListEl = document.getElementById('actionList');
   const simTitleEl = document.getElementById('simScenarioTitle');
-  const simLatencyEl = document.getElementById('simLatency');
   const simProgressBar = document.getElementById('simProgressBar');
   const simPlayBtn = document.getElementById('simPlayBtn');
 
@@ -236,7 +208,6 @@ const OBSIDIAN_CONFIG = {
     activeScenario = key;
     const data = scenarios[key];
     simTitleEl.textContent = data.title;
-    simLatencyEl.textContent = data.latency;
     simProgressBar.style.width = '0%';
 
     feedEl.innerHTML = data.turns.map((t, idx) => `
@@ -373,15 +344,11 @@ const OBSIDIAN_CONFIG = {
     `).join('');
   }
 
-  document.querySelectorAll('.stack-tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.stack-tab').forEach((t) => {
-        t.setAttribute('aria-selected', String(t === tab));
-      });
-      selectLayer(tab.dataset.layer);
-    });
+  const stackTabs = Array.from(document.querySelectorAll('.stack-tab'));
+  site.setUpTabs(stackTabs, (tab) => {
+    selectLayer(tab.dataset.layer);
+    document.getElementById('stackDetail').setAttribute('aria-labelledby', tab.id);
   });
-  selectLayer('voice');
 
   // 3. ROI Calculator
   const tradeDefaults = {
@@ -438,7 +405,7 @@ const OBSIDIAN_CONFIG = {
     annualRecoveryEl.textContent = fmtCAD(recoveredAnnual);
     monthlyRecoveryEl.textContent = fmtCAD(recoveredMonthly);
     annualHoursEl.textContent = `${annualHrs.toLocaleString('en-CA')} hrs`;
-    applyCalcLabel.textContent = `Carry ${fmtCAD(recoveredAnnual)} estimate to audit`;
+    applyCalcLabel.textContent = `Add ${fmtCAD(recoveredAnnual)} estimate to my request`;
 
     const barPct = Math.max(12, Math.min(100, (recoveredAnnual / 400000) * 100));
     recoveryBar.style.width = `${barPct.toFixed(1)}%`;
@@ -473,7 +440,7 @@ const OBSIDIAN_CONFIG = {
     const result = computeROI();
     document.getElementById('contactTrade').value = activeTrade;
     const note = document.getElementById('contactBottleneck');
-    note.value = `We miss roughly ${result.missed} calls/week (avg job ${fmtCAD(result.avgVal)}). Calculator estimates ${fmtCAD(result.recoveredAnnual)} recovered/year and ${result.annualHrs} admin hrs returned.`;
+    site.carryNote(note, 'calculator', `We miss roughly ${result.missed} calls/week (avg job ${fmtCAD(result.avgVal)}). Calculator estimates ${fmtCAD(result.recoveredAnnual)} recovered/year and ${result.annualHrs} admin hrs returned.`);
     document.getElementById('contact').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
     setTimeout(() => document.getElementById('contactName').focus({ preventScroll: true }), 450);
   });
@@ -500,7 +467,7 @@ const OBSIDIAN_CONFIG = {
       auditScoreStatus.textContent = 'Strong baseline';
       auditScoreStatus.style.color = '#68D3A1';
       auditSummary.textContent = checked.length
-        ? `Only ${checked.length} minor gap remains. Worth tightening before peak season.`
+        ? `Only ${checked.length} minor ${checked.length === 1 ? 'gap remains' : 'gaps remain'}. Worth tightening before peak season.`
         : 'All five core checks look covered. Focus next on workflow automation to save more office hours.';
     } else if (score >= 55) {
       gaugeArc.style.stroke = '#F0B663';
@@ -523,104 +490,34 @@ const OBSIDIAN_CONFIG = {
     const { score, gaps } = updateAudit();
     const note = document.getElementById('contactBottleneck');
     const gapText = gaps.length ? gaps.join('; ') : 'Looking to automate scheduling and verify backups';
-    note.value = `Self-audit readiness score: ${score}/100. Priorities flagged: ${gapText}.`;
+    site.carryNote(note, 'audit', `Self-audit readiness score: ${score}/100. Priorities flagged: ${gapText}.`);
     document.getElementById('contact').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
     setTimeout(() => document.getElementById('contactName').focus({ preventScroll: true }), 450);
   });
 
-  // 5. Optional Booking Calendar Wiring + Contact Form with Webhook Support
-  const bookingUrl = (OBSIDIAN_CONFIG.BOOKING_CALENDAR_URL || '').trim();
-  const bookingSlot = document.getElementById('bookingSlot');
-  const bookingLink = document.getElementById('bookingLink');
-  const confirmBookingLink = document.getElementById('confirmBookingLink');
-
-  if (bookingUrl) {
-    bookingLink.href = bookingUrl;
-    bookingSlot.hidden = false;
-    confirmBookingLink.href = bookingUrl;
-    confirmBookingLink.hidden = false;
-  }
-
-  const form = document.getElementById('contactForm');
-  const statusEl = document.getElementById('formStatus');
-  const submitBtn = document.getElementById('submitBtn');
-  const submitBtnLabel = document.getElementById('submitBtnLabel');
-  const confirmation = document.getElementById('formConfirmation');
-  const confirmationText = document.getElementById('confirmationText');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const requiredFields = ['contactName', 'businessName', 'contactReach', 'contactBottleneck']
-      .map((id) => document.getElementById(id));
-
-    let firstInvalid = null;
-    requiredFields.forEach((el) => {
-      const empty = !el.value.trim();
-      el.setAttribute('aria-invalid', String(empty));
-      if (empty && !firstInvalid) firstInvalid = el;
-    });
-
-    if (firstInvalid) {
-      statusEl.textContent = 'Complete all required fields highlighted above before sending.';
-      firstInvalid.focus();
-      return;
-    }
-
-    const payload = {
-      name: document.getElementById('contactName').value.trim(),
-      company: document.getElementById('businessName').value.trim(),
-      reach: document.getElementById('contactReach').value.trim(),
-      trade: document.getElementById('contactTrade').value,
-      bottleneck: document.getElementById('contactBottleneck').value.trim(),
-      source: 'obsidian-b2b-site',
-      submittedAt: new Date().toISOString()
-    };
-
-    const endpoint = (OBSIDIAN_CONFIG.FORM_ENDPOINT_URL || '').trim();
-
-    if (!endpoint) {
-      statusEl.textContent = '';
-      form.style.display = 'none';
-      confirmationText.textContent = `Thanks, ${payload.name}. Your note for ${payload.company} (${payload.trade}) is captured locally in preview mode. Set OBSIDIAN_CONFIG.FORM_ENDPOINT_URL to your Formspree, Make, or n8n webhook to dispatch submissions live.`;
-      confirmation.classList.add('is-visible');
-      return;
-    }
-
-    submitBtn.disabled = true;
-    submitBtnLabel.textContent = 'Sending…';
-    statusEl.textContent = 'Submitting your review request…';
-
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
-      statusEl.textContent = '';
-      form.style.display = 'none';
-      confirmationText.textContent = `Thanks, ${payload.name}. Your brief for ${payload.company} (${payload.trade}) has been sent. We will follow up via ${payload.reach} within one business day.`;
-      confirmation.classList.add('is-visible');
-    } catch (err) {
-      statusEl.textContent = 'Could not reach the submission endpoint. Check your connection and try again, or book a slot directly.';
-    } finally {
-      submitBtn.disabled = false;
-      submitBtnLabel.textContent = 'Request your review';
-    }
-  });
-
-  document.getElementById('resetFormBtn').addEventListener('click', () => {
-    form.reset();
-    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
-    confirmation.classList.remove('is-visible');
-    form.style.display = 'grid';
-    document.getElementById('contactName').focus();
+  // 5. Contact form (settings are in config.js, sending is in shared.js)
+  const byId = (id) => document.getElementById(id);
+  site.setUpForm({
+    form: byId('contactForm'),
+    status: byId('formStatus'),
+    submitBtn: byId('submitBtn'),
+    submitLabel: byId('submitBtnLabel'),
+    openLabel: 'Request your review',
+    closedNote: byId('formClosed'),
+    confirmation: byId('formConfirmation'),
+    confirmationTitle: byId('confirmationTitle'),
+    confirmationText: byId('confirmationText'),
+    resetBtn: byId('resetFormBtn'),
+    required: ['contactName', 'businessName', 'contactReach', 'contactBottleneck'].map(byId),
+    reach: byId('contactReach'),
+    buildPayload: () => ({
+      name: byId('contactName').value.trim(),
+      company: byId('businessName').value.trim(),
+      reach: byId('contactReach').value.trim(),
+      trade: byId('contactTrade').value,
+      bottleneck: byId('contactBottleneck').value.trim(),
+      source: 'obsidian-b2b-site'
+    }),
+    successText: (p) => `Thanks, ${p.name}. Your request for ${p.company} was sent. We will follow up at ${p.reach} within one business day.`
   });
 })();
