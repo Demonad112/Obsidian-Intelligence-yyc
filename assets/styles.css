@@ -1340,7 +1340,7 @@
         align-items: stretch;
         gap: 0;
         padding: 0.75rem var(--gutter) 1.5rem;
-        background-color: rgba(13, 12, 17, 0.98);
+        background-color: var(--bg);
         border-bottom: 1px solid var(--border);
         overscroll-behavior: contain;
       }
@@ -1349,13 +1349,13 @@
         display: flex;
       }
 
-      .nav-link {
+      .nav-links .nav-link {
         padding-block: 0.85rem;
         border-top: 1px solid var(--border);
         font-size: var(--text-body);
       }
 
-      .nav-link:first-child {
+      .nav-links .nav-link:first-child {
         border-top: 0;
       }
 
@@ -1642,4 +1642,54 @@
         opacity: 1;
         transform: none;
       }
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .form-closed {
+      margin: 0 0 1.35rem;
+      padding: 0.95rem 1.1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      font-size: var(--text-sm);
+    }
+
+    .form-status.is-progress {
+      color: var(--muted);
+    }
+
+    .btn-primary:disabled {
+      background-color: var(--surface-elevated);
+      color: var(--muted);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .hp-wrap {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .direct-contact {
+      display: grid;
+      gap: 0.4rem;
+      margin-top: 1.5rem;
+    }
+
+    .direct-link {
+      color: var(--ice);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .form-confirmation h3:focus {
+      outline: none;
     }

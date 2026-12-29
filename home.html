@@ -6,7 +6,20 @@
   <meta name="theme-color" content="#0D0C11" />
   <meta name="color-scheme" content="dark" />
   <title>Obsidian Intelligence | Calgary Home Wi-Fi Lockdown &amp; Telecom Bill Savings</title>
-  <meta name="description" content="Flat-rate home Wi-Fi lockdown ($149) and AI-backed telecom bill negotiation playbook for Calgary households. No monthly subscriptions." />
+  <meta name="description" content="Flat-rate home Wi-Fi lockdown ($149) and an AI-backed telecom bill negotiation playbook for Calgary households. No monthly subscriptions." />
+  <link rel="canonical" href="https://demonad112.github.io/Obsidian-Intelligence-yyc/home.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Obsidian Intelligence" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:title" content="Obsidian Intelligence | Calgary Home Wi-Fi Lockdown &amp; Telecom Bill Savings" />
+  <meta property="og:description" content="Flat-rate home Wi-Fi lockdown ($149) and an AI-backed telecom bill negotiation playbook for Calgary households. No monthly subscriptions." />
+  <meta property="og:url" content="https://demonad112.github.io/Obsidian-Intelligence-yyc/home.html" />
+  <meta property="og:image" content="https://demonad112.github.io/Obsidian-Intelligence-yyc/assets/share-home.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Obsidian Intelligence. Lock down home Wi-Fi and cut telecom bills." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
@@ -1041,7 +1054,7 @@
         align-items: stretch;
         gap: 0;
         padding: 0.75rem var(--gutter) 1.5rem;
-        background-color: rgba(13, 12, 17, 0.98);
+        background-color: var(--bg);
         border-bottom: 1px solid var(--border);
         overscroll-behavior: contain;
       }
@@ -1050,13 +1063,13 @@
         display: flex;
       }
 
-      .nav-link {
+      .nav-links .nav-link {
         padding-block: 0.85rem;
         border-top: 1px solid var(--border);
         font-size: var(--text-body);
       }
 
-      .nav-link:first-child {
+      .nav-links .nav-link:first-child {
         border-top: 0;
       }
 
@@ -1109,6 +1122,63 @@
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
       }
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .form-closed {
+      margin: 0 0 1.35rem;
+      padding: 0.95rem 1.1rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      font-size: var(--text-sm);
+    }
+
+    .form-status.is-progress {
+      color: var(--muted);
+    }
+
+    .btn-primary:disabled {
+      background-color: var(--surface-elevated);
+      color: var(--muted);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .hp-wrap {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .direct-contact {
+      display: grid;
+      gap: 0.4rem;
+      margin-top: 1.5rem;
+    }
+
+    .direct-link {
+      color: var(--ice);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .form-confirmation h3:focus {
+      outline: none;
+    }
+
+    .field input[type="range"] {
+      height: 5px;
+      padding: 0;
+      border: 0;
+      background: linear-gradient(to right, var(--accent) var(--pct, 30%), rgba(255, 255, 255, 0.14) var(--pct, 30%));
     }
   </style>
 </head>
@@ -1195,7 +1265,7 @@
 
             <div class="network-notes">
               <div>
-                <h3>The three gaps in most Calgary homes</h3>
+                <h3>Three common home network gaps</h3>
                 <ul class="plain-list">
                   <li>
                     <i class="fa-solid fa-triangle-exclamation icon-risk" aria-hidden="true"></i>
@@ -1225,7 +1295,7 @@
                     <span>Encrypted DNS Scam Shield</span>
                     <span class="icon-ok">Active filtering</span>
                   </div>
-                  <p class="zone-devices">Drops known phishing, malware, and tracker domains before pages load across every connected device.</p>
+                  <p class="zone-devices">Drops known phishing, malware, and tracker domains before pages load on the devices it covers.</p>
                   <div class="blocked-log" aria-label="Sample blocked domains">
                     <div class="blocked-row">
                       <span class="blocked-domain">fake-gov-refund.top</span>
@@ -1331,7 +1401,7 @@
             <label for="routerSelect">Select your provider or router</label>
             <select id="routerSelect" name="routerSelect">
               <option value="customer">Customer-owned (TP-Link Deco/Archer, Asus, Eero, Ubiquiti)</option>
-              <option value="rogers">Rogers / Shaw Ignite Gateway</option>
+              <option value="rogers">Rogers Xfinity Gateway (formerly Ignite / Shaw)</option>
               <option value="telus">Telus Wi-Fi Hub / Boost Wi-Fi 6</option>
               <option value="legacy">Older ISP rental gateway (pre-2019)</option>
             </select>
@@ -1362,8 +1432,8 @@
                 <td class="status-ideal">Ideal fit (Tier A)</td>
               </tr>
               <tr>
-                <td>Rogers / Shaw Ignite Gateway</td>
-                <td>Separate guest and home SSIDs via Ignite app</td>
+                <td>Rogers Xfinity Gateway (formerly Ignite / Shaw)</td>
+                <td>Separate guest and home SSIDs via the Rogers Xfinity app</td>
                 <td>Limited on gateway; paired with device-level encrypted DNS profiles</td>
                 <td class="status-qual">Qualifies (Tier B)</td>
               </tr>
@@ -1432,12 +1502,12 @@
           <div class="calc-output">
             <div>
               <div class="savings-figure" id="savingsRange">$252 to $588 / year</div>
-              <p class="savings-sub" id="savingsTarget">Estimated 15% to 35% benchmark range on out-of-contract plans (target rate around $105/month). Actual savings depend on carrier account status.</p>
+              <p class="savings-sub" id="savingsTarget">Example range of 15% to 35% off an out-of-contract plan (target rate around $105/month). Actual savings depend on carrier account status.</p>
             </div>
 
             <div class="script-preview">
               <h3>Opening 30-second retention escalation script</h3>
-              <p class="script-quote" id="scriptPreviewText">“Hi, I have been a Rogers / Shaw customer reviewing my household budget this week. I am calling to check my cancellation billing date, as I have seen competing Calgary Home Internet promos around $105/month. Could you transfer me to Loyalty or Retentions so I can review options before switching?”</p>
+              <p class="script-quote" id="scriptPreviewText">“Hi, I have been a Rogers / Shaw customer reviewing my household budget this week. I am calling to check my cancellation billing date, and I am comparing Calgary Home Internet plans with a target of around $105/month. Could you transfer me to Loyalty or Retentions so I can review options before switching?”</p>
               <div class="script-locked">
                 Full kit unlocks the complete 3-step objection-handling tree (new-customer promo pushback, $5 credit counters, and contract buyout math) plus 5 copy-paste AI prompts for your own laptop during the call.
               </div>
@@ -1463,7 +1533,7 @@
         <div class="bridge-band">
           <div class="bridge-copy">
             <h2>Own a Calgary trade shop, crew, or small business?</h2>
-            <p>Many Calgary homeowners start with a home Wi-Fi lockdown and realize their shop network, Microsoft 365 accounts, or after-hours calls are exposed too. Explore our B2B AI receptionist and Managed IT stack.</p>
+            <p>Shop networks, Microsoft 365 accounts, and after-hours calls can have the same kind of gaps. Explore our B2B AI receptionist and Managed IT stack.</p>
           </div>
           <a class="btn-primary" href="index.html">
             <span>View business &amp; trades stack</span>
@@ -1485,7 +1555,7 @@
               <span>Will the lockdown break my Smart TV, cameras, or work laptop?</span>
               <i class="fa-solid fa-plus" aria-hidden="true"></i>
             </summary>
-            <p class="faq-body">No. Your work and banking devices stay on your primary trusted network, and we test your key smart devices on the isolated network before wrapping up the 60-minute session.</p>
+            <p class="faq-body">It should not. Your work and banking devices stay on your primary trusted network, and we test your key smart devices on the isolated network before wrapping up the 60-minute session.</p>
           </details>
 
           <details class="faq-item">
@@ -1537,6 +1607,7 @@
               </li>
             </ul>
 
+            <div class="direct-contact" id="directContact" hidden></div>
             <div class="booking-slot" id="bookingSlot" hidden>
               <p>Prefer to pick a time immediately?</p>
               <a class="btn-secondary" id="bookingLink" href="#" target="_blank" rel="noopener noreferrer">
@@ -1547,7 +1618,12 @@
           </div>
 
           <div>
-            <form class="contact-form" id="b2cForm" novalidate>
+            <p class="form-closed" id="formClosed"><strong>This form isn't taking requests yet.</strong> Nothing you type here is sent or saved.</p>
+            <form class="contact-form" id="b2cForm" method="post" novalidate>
+              <div class="hp-wrap" aria-hidden="true">
+                <label for="hpField">Leave this empty</label>
+                <input id="hpField" name="hp_field" type="text" tabindex="-1" autocomplete="off" />
+              </div>
               <div class="form-row-2">
                 <div class="field">
                   <label for="b2cName">Your name</label>
@@ -1576,22 +1652,22 @@
 
               <div class="field">
                 <label for="b2cNotes">Provider, router model, or current monthly bill</label>
-                <textarea id="b2cNotes" name="notes" required placeholder="Rogers Ignite gateway, 1 Smart TV and 2 cameras, or paying $140/month for home internet…"></textarea>
+                <textarea id="b2cNotes" name="notes" required placeholder="Rogers Xfinity gateway, 1 Smart TV and 2 cameras, or paying $140/month for home internet…"></textarea>
               </div>
 
               <div>
-                <button type="submit" class="btn-primary" id="b2cSubmitBtn">
-                  <span id="b2cSubmitLabel">Send request</span>
+                <button type="submit" class="btn-primary" id="b2cSubmitBtn" aria-describedby="formClosed" disabled>
+                  <span id="b2cSubmitLabel">Requests not open yet</span>
                   <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </button>
               </div>
               <p class="form-status" id="b2cStatus" role="status" aria-live="polite"></p>
             </form>
 
-            <div class="form-confirmation" id="b2cConfirmation" aria-live="polite">
-              <h3>
+            <div class="form-confirmation" id="b2cConfirmation">
+              <h3 id="b2cConfirmTitle" tabindex="-1">
                 <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                <span>Request captured.</span>
+                <span>Request sent.</span>
               </h3>
               <p id="b2cConfirmText"></p>
               <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
@@ -1627,253 +1703,15 @@
         <a class="nav-link" href="#savings">Bill playbook</a>
         <a class="nav-link" href="#faq">FAQ</a>
         <a class="nav-link" href="index.html">Business &amp; trades</a>
+        <a class="nav-link" href="#contact">Contact</a>
       </div>
 
       <p class="footer-copy">Calgary, Alberta. © 2026 <span translate="no">Obsidian Intelligence</span>.</p>
     </div>
   </footer>
 
-  <script>
-    const OBSIDIAN_CONFIG = {
-      FORM_ENDPOINT_URL: '', // Drop in a Formspree, Make, or n8n webhook URL to enable live JSON POST
-      BOOKING_CALENDAR_URL: '' // Optional Cal.com or Calendly URL for direct slot booking
-    };
-
-    (() => {
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const header = document.getElementById('siteHeader');
-      const navToggle = document.getElementById('navToggle');
-      const navLinks = document.getElementById('navLinks');
-
-      window.addEventListener('scroll', () => {
-        header.classList.toggle('is-scrolled', (window.scrollY || 0) > 24);
-      }, { passive: true });
-      header.classList.toggle('is-scrolled', (window.scrollY || 0) > 24);
-
-      navToggle.addEventListener('click', () => {
-        const open = navLinks.classList.toggle('is-open');
-        navToggle.setAttribute('aria-expanded', String(open));
-      });
-
-      navLinks.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          navLinks.classList.remove('is-open');
-          navToggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-
-      // Before / After Network Tabs
-      const tabBefore = document.getElementById('tabBefore');
-      const tabAfter = document.getElementById('tabAfter');
-      const panelBefore = document.getElementById('panelBefore');
-      const panelAfter = document.getElementById('panelAfter');
-
-      function setNetworkTab(mode) {
-        const isAfter = mode === 'after';
-        tabBefore.setAttribute('aria-selected', String(!isAfter));
-        tabAfter.setAttribute('aria-selected', String(isAfter));
-        panelBefore.hidden = isAfter;
-        panelAfter.hidden = !isAfter;
-      }
-
-      tabBefore.addEventListener('click', () => setNetworkTab('before'));
-      tabAfter.addEventListener('click', () => setNetworkTab('after'));
-      document.getElementById('switchToAfterBtn').addEventListener('click', () => {
-        setNetworkTab('after');
-        tabAfter.focus();
-      });
-
-      document.getElementById('chooseLockdownBtn').addEventListener('click', () => {
-        document.getElementById('b2cOffer').value = 'LOCKDOWN';
-        const notes = document.getElementById('b2cNotes');
-        if (!notes.value.trim()) {
-          notes.value = 'LOCKDOWN: Looking to book the $149 flat-rate Calgary Home Wi-Fi & Scam Lockdown.';
-        }
-        document.getElementById('contact').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
-        setTimeout(() => document.getElementById('b2cName').focus({ preventScroll: true }), 400);
-      });
-
-      // Router Qualification Checker
-      const routerData = {
-        customer: {
-          title: 'Ideal fit (Tier A): Full network-level lockdown in under 45 minutes.',
-          desc: 'Customer-owned routers (TP-Link Deco/Archer, Asus, Eero, Ubiquiti) support native Guest/IoT isolation and encrypted DNS directly on the router.'
-        },
-        rogers: {
-          title: 'Qualifies (Tier B): Guided Ignite setup plus device encrypted DNS.',
-          desc: 'We configure separate guest and primary SSIDs via the Ignite app, harden wireless settings, and deploy encrypted DNS profiles on your key devices.'
-        },
-        telus: {
-          title: 'Qualifies (Tier B): Guest Wi-Fi isolation plus endpoint DNS protection.',
-          desc: 'We harden your Telus Wi-Fi Hub or Boost 6, enable Guest Wi-Fi for smart devices, and add encrypted DNS on phones and laptops (or configure bridge mode).'
-        },
-        legacy: {
-          title: 'Upgrade recommended first: Pre-2019 ISP rental gateways are restricted.',
-          desc: 'Older ISP rentals often lack stable Guest isolation and modern encryption. We recommend picking up a $100 to $180 modern router first so your lockdown lasts.'
-        }
-      };
-
-      const routerSelect = document.getElementById('routerSelect');
-      const routerVerdictTitle = document.getElementById('routerVerdictTitle');
-      const routerVerdictDesc = document.getElementById('routerVerdictDesc');
-
-      function updateRouterVerdict() {
-        const info = routerData[routerSelect.value] || routerData.customer;
-        routerVerdictTitle.textContent = info.title;
-        routerVerdictDesc.textContent = info.desc;
-      }
-
-      routerSelect.addEventListener('change', updateRouterVerdict);
-      updateRouterVerdict();
-
-      document.getElementById('applyRouterBtn').addEventListener('click', () => {
-        const label = routerSelect.options[routerSelect.selectedIndex].text;
-        document.getElementById('b2cOffer').value = 'LOCKDOWN';
-        document.getElementById('b2cNotes').value = `LOCKDOWN router check: ${label}. Please confirm availability for a 60-minute session.`;
-        document.getElementById('contact').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
-        setTimeout(() => document.getElementById('b2cName').focus({ preventScroll: true }), 400);
-      });
-
-      // Carrier Savings Calculator & Dynamic Script Preview
-      const carrierSelect = document.getElementById('carrierSelect');
-      const serviceSelect = document.getElementById('serviceSelect');
-      const billRange = document.getElementById('billRange');
-      const billVal = document.getElementById('billVal');
-      const savingsRange = document.getElementById('savingsRange');
-      const savingsTarget = document.getElementById('savingsTarget');
-      const scriptPreviewText = document.getElementById('scriptPreviewText');
-      const applySavingsLabel = document.getElementById('applySavingsLabel');
-
-      const fmtCAD = (n) => new Intl.NumberFormat('en-CA', {
-        style: 'currency',
-        currency: 'CAD',
-        maximumFractionDigits: 0
-      }).format(n);
-
-      function updateSavings() {
-        const bill = Number(billRange.value);
-        const carrier = carrierSelect.value;
-        const service = serviceSelect.value;
-        const pct = ((bill - Number(billRange.min)) / (Number(billRange.max) - Number(billRange.min))) * 100;
-        billRange.style.setProperty('--pct', `${pct}%`);
-
-        const lowAnnual = Math.round(bill * 0.15 * 12);
-        const highAnnual = Math.round(bill * 0.35 * 12);
-        const targetMonthly = Math.round(bill * 0.75);
-
-        billVal.textContent = `${fmtCAD(bill)} / month`;
-        savingsRange.textContent = `${fmtCAD(lowAnnual)} to ${fmtCAD(highAnnual)} / year`;
-        savingsTarget.textContent = `Estimated 15% to 35% benchmark range on out-of-contract plans (target rate around ${fmtCAD(targetMonthly)}/month). Actual savings depend on carrier account status.`;
-        scriptPreviewText.textContent = `“Hi, I have been a ${carrier} customer reviewing my household budget this week. I am calling to check my cancellation billing date, as I have seen competing Calgary ${service} promos around ${fmtCAD(targetMonthly)}/month. Could you transfer me to Loyalty or Retentions so I can review options before switching?”`;
-        applySavingsLabel.textContent = `Request playbook for ${carrier} (SAVINGS)`;
-
-        return { bill, carrier, service, lowAnnual, highAnnual, targetMonthly };
-      }
-
-      [carrierSelect, serviceSelect, billRange].forEach((el) => {
-        el.addEventListener('input', updateSavings);
-        el.addEventListener('change', updateSavings);
-      });
-      updateSavings();
-
-      document.getElementById('applySavingsBtn').addEventListener('click', () => {
-        const s = updateSavings();
-        document.getElementById('b2cOffer').value = 'SAVINGS-DIY';
-        document.getElementById('b2cNotes').value = `SAVINGS: Currently paying ${fmtCAD(s.bill)}/month with ${s.carrier} (${s.service}). Target rate around ${fmtCAD(s.targetMonthly)}/month.`;
-        document.getElementById('contact').scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
-        setTimeout(() => document.getElementById('b2cName').focus({ preventScroll: true }), 400);
-      });
-
-      // Optional Booking Calendar + Form Webhook Wiring
-      const bookingUrl = (OBSIDIAN_CONFIG.BOOKING_CALENDAR_URL || '').trim();
-      const bookingSlot = document.getElementById('bookingSlot');
-      const bookingLink = document.getElementById('bookingLink');
-      const confirmBookingLink = document.getElementById('confirmBookingLink');
-
-      if (bookingUrl) {
-        bookingLink.href = bookingUrl;
-        bookingSlot.hidden = false;
-        confirmBookingLink.href = bookingUrl;
-        confirmBookingLink.hidden = false;
-      }
-
-      const form = document.getElementById('b2cForm');
-      const statusEl = document.getElementById('b2cStatus');
-      const submitBtn = document.getElementById('b2cSubmitBtn');
-      const submitLabel = document.getElementById('b2cSubmitLabel');
-      const confirmation = document.getElementById('b2cConfirmation');
-      const confirmText = document.getElementById('b2cConfirmText');
-
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const required = ['b2cName', 'b2cReach', 'b2cNotes'].map((id) => document.getElementById(id));
-        let firstInvalid = null;
-
-        required.forEach((el) => {
-          const empty = !el.value.trim();
-          el.setAttribute('aria-invalid', String(empty));
-          if (empty && !firstInvalid) firstInvalid = el;
-        });
-
-        if (firstInvalid) {
-          statusEl.textContent = 'Complete all required fields highlighted above before sending.';
-          firstInvalid.focus();
-          return;
-        }
-
-        const payload = {
-          name: document.getElementById('b2cName').value.trim(),
-          reach: document.getElementById('b2cReach').value.trim(),
-          offer: document.getElementById('b2cOffer').value,
-          area: document.getElementById('b2cArea').value.trim(),
-          notes: document.getElementById('b2cNotes').value.trim(),
-          source: 'obsidian-b2c-home',
-          submittedAt: new Date().toISOString()
-        };
-
-        const endpoint = (OBSIDIAN_CONFIG.FORM_ENDPOINT_URL || '').trim();
-        if (!endpoint) {
-          statusEl.textContent = '';
-          form.style.display = 'none';
-          confirmText.textContent = `Thanks, ${payload.name}. Your ${payload.offer} request is captured locally in preview mode. Set OBSIDIAN_CONFIG.FORM_ENDPOINT_URL to your Formspree, Make, or n8n webhook to route submissions live.`;
-          confirmation.classList.add('is-visible');
-          return;
-        }
-
-        submitBtn.disabled = true;
-        submitLabel.textContent = 'Sending…';
-        statusEl.textContent = 'Sending your request…';
-
-        try {
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          statusEl.textContent = '';
-          form.style.display = 'none';
-          confirmText.textContent = `Thanks, ${payload.name}. Your ${payload.offer} request has been sent. We will follow up via ${payload.reach} within one business day.`;
-          confirmation.classList.add('is-visible');
-        } catch (err) {
-          statusEl.textContent = 'Could not reach the submission endpoint. Check your connection and try again.';
-        } finally {
-          submitBtn.disabled = false;
-          submitLabel.textContent = 'Send request';
-        }
-      });
-
-      document.getElementById('b2cResetBtn').addEventListener('click', () => {
-        form.reset();
-        form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
-        confirmation.classList.remove('is-visible');
-        form.style.display = 'grid';
-        document.getElementById('b2cName').focus();
-      });
-    })();
-  </script>
+  <script src="assets/config.js" defer></script>
+  <script src="assets/shared.js" defer></script>
+  <script src="assets/home.js" defer></script>
 </body>
 </html>
